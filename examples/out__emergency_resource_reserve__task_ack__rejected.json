@@ -1,0 +1,20 @@
+{
+  "schema_version": "3.0",
+  "message_id": "70aec31f-496b-49ac-a5e2-72f1a8e2f1c0",
+  "message_type": "task_ack",
+  "source_module": "emergency",
+  "source_agent_id": "emergency.resource-dispatch",
+  "target_module": "healthcare",
+  "correlation_id": "cc3538eb-079e-4308-ad42-725ee97fff92",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-medical-01",
+  "payload": {
+    "task_type": "emergency.resource.reserve",
+    "reason_code": "CONFLICT"
+  },
+  "relationship_id": "R11",
+  "task_id": "21b2e8c1-b7f9-4e75-ba73-7bdb2e36df93",
+  "incident_id": "INC-20261211-0001",
+  "status": "rejected"
+}

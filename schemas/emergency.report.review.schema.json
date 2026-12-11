@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emergency.report.review",
+  "x-kind": "task",
+  "x-relationship_id": "R26",
+  "x-direction": "B2 -> C1",
+  "x-phase": 2,
+  "request": {
+    "type": "object",
+    "required": [
+      "report_id",
+      "source_ref",
+      "category",
+      "observed_at",
+      "reliability",
+      "task_type"
+    ],
+    "properties": {
+      "report_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source_ref": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1
+      },
+      "observed_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "reliability": {
+        "type": "number",
+        "minimum": 0
+      },
+      "task_type": {
+        "const": "emergency.report.review"
+      }
+    }
+  },
+  "completed_result": {
+    "type": "object",
+    "required": [
+      "report_id",
+      "incident_ref",
+      "report_state",
+      "task_type"
+    ],
+    "properties": {
+      "report_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "incident_ref": {
+        "type": "string",
+        "minLength": 1
+      },
+      "report_state": {
+        "type": "string",
+        "minLength": 1
+      },
+      "task_type": {
+        "const": "emergency.report.review"
+      }
+    }
+  }
+}

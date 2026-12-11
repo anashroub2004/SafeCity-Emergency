@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emergency.incident.status",
+  "x-kind": "event",
+  "x-relationship_id": "R26",
+  "x-direction": "C3 -> B5",
+  "x-phase": 2,
+  "payload": {
+    "type": "object",
+    "required": [
+      "report_id",
+      "incident_state",
+      "collection_hold",
+      "observed_at"
+    ],
+    "properties": {
+      "report_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "incident_state": {
+        "type": "string",
+        "minLength": 1
+      },
+      "collection_hold": {
+        "type": "boolean"
+      },
+      "observed_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      }
+    }
+  }
+}

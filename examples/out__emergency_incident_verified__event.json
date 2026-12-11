@@ -1,0 +1,32 @@
+{
+  "schema_version": "3.0",
+  "message_id": "f27c4973-c338-46db-8a3e-0a97d5215853",
+  "message_type": "event",
+  "source_module": "emergency",
+  "source_agent_id": "emergency.crisis-coordination",
+  "target_module": "healthcare",
+  "correlation_id": "cc3538eb-079e-4308-ad42-725ee97fff92",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-medical-01",
+  "payload": {
+    "category": "road_accident",
+    "observed_at": "2026-12-11T16:07:25+03:00",
+    "source_kind": "citizen",
+    "reliability": 0.8,
+    "patient_count": 2,
+    "critical_count": 1,
+    "care_needs": [
+      "trauma",
+      "unconscious"
+    ]
+  },
+  "relationship_id": "R11",
+  "event_type": "emergency.incident.verified",
+  "incident_id": "INC-20261211-0001",
+  "priority": "P1",
+  "location": {
+    "lat": 31.5326,
+    "lon": 35.0998
+  }
+}

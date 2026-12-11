@@ -1,0 +1,23 @@
+{
+  "schema_version": "3.0",
+  "message_id": "588e8209-1613-4ce3-aa3c-49fc9f41b929",
+  "message_type": "task_request",
+  "source_module": "emergency",
+  "source_agent_id": "emergency.crisis-coordination",
+  "target_module": "energy",
+  "correlation_id": "c96dd03f-90d5-40f8-8759-350c0db7a4ed",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-building-fire",
+  "payload": {
+    "task_type": "energy.isolation.request",
+    "facility_id": "FAC-DEMO-02",
+    "reason": "synthetic building_fire incident INC-20261211-0002",
+    "approval_ref": "APR-C3-7CB4A11C",
+    "requested_at": "2026-12-11T16:07:25+03:00"
+  },
+  "relationship_id": "R16",
+  "task_id": "eefb2ace-3a2c-4801-8c49-942bb420f6b7",
+  "incident_id": "INC-20261211-0002",
+  "priority": "P1"
+}

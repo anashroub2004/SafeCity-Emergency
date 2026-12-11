@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "water.quality.alert",
+  "x-kind": "event",
+  "x-relationship_id": "R20",
+  "x-direction": "W2 -> C1",
+  "x-phase": 2,
+  "payload": {
+    "type": "object",
+    "required": [
+      "zone_id",
+      "parameter",
+      "measured_value",
+      "unit",
+      "severity",
+      "observed_at",
+      "source_ref"
+    ],
+    "properties": {
+      "zone_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "parameter": {
+        "type": "string",
+        "minLength": 1
+      },
+      "measured_value": {
+        "type": "number",
+        "minimum": 0
+      },
+      "unit": {
+        "type": "string",
+        "minLength": 1
+      },
+      "severity": {
+        "type": "string",
+        "minLength": 1
+      },
+      "observed_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "source_ref": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

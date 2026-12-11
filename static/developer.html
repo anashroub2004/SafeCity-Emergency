@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer console | Emergency &amp; Crisis Response</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="mark">C</div>
+    <div>
+      <h1>Emergency &amp; Crisis Response <span class="sub">developer console</span></h1>
+      <p><a href="/" style="color:var(--cyan)">Citizen app</a> &middot; <a href="/admin" style="color:var(--cyan)">Admin panel</a></p>
+      <p>Smart City Multi-Agent Ecosystem &middot; module_id <code>emergency</code> &middot; Contract V3.0 &middot; simulated data only</p>
+    </div>
+  </div>
+  <div class="badges" id="badges"></div>
+</header>
+
+<main>
+  <!-- left column -->
+  <section class="col left">
+    <div class="panel">
+      <h2>New incident report</h2>
+      <form id="reportForm">
+        <textarea id="rText" rows="4" required placeholder="Describe the emergency (e.g. fire on the 3rd floor of a residential building, people inside)"></textarea>
+        <div class="row">
+          <select id="rCat">
+            <option value="">Category: let C1 decide</option>
+            <option value="road_accident">Road accident</option>
+            <option value="medical">Medical</option>
+            <option value="building_fire">Building fire</option>
+            <option value="fire">Fire</option>
+            <option value="hazmat">Hazardous material</option>
+            <option value="flood">Flood</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="row">
+          <input id="rLat" type="number" step="0.0001" value="31.5326" title="Latitude">
+          <input id="rLon" type="number" step="0.0001" value="35.0998" title="Longitude">
+        </div>
+        <div class="row">
+          <input id="rFac" placeholder="facility_id (optional, e.g. FAC-DEMO-02)">
+        </div>
+        <p class="hint">Tip: click on the map to set the location.</p>
+        <button class="primary" type="submit">Send to C1 Intake</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Scenarios <span class="sub" id="scnNote"></span></h2>
+      <div id="scenarios" class="scenarios"></div>
+      <button id="resetBtn" class="ghost">Reset demo data</button>
+    </div>
+  </section>
+
+  <!-- centre column -->
+  <section class="col centre">
+    <div class="panel">
+      <h2>City map <span class="sub">incidents, crews, routes, hydrants</span></h2>
+      <div id="map"></div>
+    </div>
+    <div class="panel">
+      <h2>Agent network <span class="sub">lines light up when agents exchange work</span></h2>
+      <svg id="net" viewBox="0 0 760 352"></svg>
+    </div>
+    <div class="panel">
+      <h2>Agent activity <span class="sub">every step is published as agent_activity</span></h2>
+      <div id="activity" class="feed"></div>
+    </div>
+  </section>
+
+  <!-- right column -->
+  <section class="col right">
+    <div class="panel">
+      <h2>Human approvals <span class="sub">simulated operator</span></h2>
+      <div id="approvals"></div>
+    </div>
+    <div class="panel">
+      <h2>Incidents</h2>
+      <div id="incidents"></div>
+    </div>
+    <div class="panel">
+      <h2>Resources</h2>
+      <div id="resources"></div>
+    </div>
+    <div class="panel">
+      <h2>Hub message log <span class="sub">click a row for the JSON</span></h2>
+      <div id="messages" class="log"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="jsonDlg">
+  <div class="dlghead"><strong id="dlgTitle">Message</strong><button id="dlgClose" class="ghost">Close</button></div>
+  <pre id="dlgBody"></pre>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="/static/developer.js"></script>
+</body>
+</html>

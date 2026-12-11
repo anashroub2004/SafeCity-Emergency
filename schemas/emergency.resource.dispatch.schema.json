@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emergency.resource.dispatch",
+  "x-kind": "task",
+  "x-relationship_id": "R11",
+  "x-direction": "H5 -> C4",
+  "x-phase": 1,
+  "request": {
+    "type": "object",
+    "required": [
+      "reservation_id",
+      "plan_id",
+      "plan_version",
+      "approval_ref",
+      "route_id",
+      "road_state_version",
+      "task_type"
+    ],
+    "properties": {
+      "reservation_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "plan_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "plan_version": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "approval_ref": {
+        "type": "string",
+        "minLength": 1
+      },
+      "route_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "road_state_version": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "task_type": {
+        "const": "emergency.resource.dispatch"
+      }
+    }
+  },
+  "completed_result": {
+    "type": "object",
+    "required": [
+      "dispatch_id",
+      "resource_id",
+      "dispatched_at",
+      "task_type"
+    ],
+    "properties": {
+      "dispatch_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "resource_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "dispatched_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "task_type": {
+        "const": "emergency.resource.dispatch"
+      }
+    }
+  }
+}

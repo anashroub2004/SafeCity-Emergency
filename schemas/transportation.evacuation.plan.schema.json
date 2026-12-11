@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "transportation.evacuation.plan",
+  "x-kind": "task",
+  "x-relationship_id": "R05",
+  "x-direction": "C3 -> T5",
+  "x-phase": 2,
+  "request": {
+    "type": "object",
+    "required": [
+      "origin",
+      "destinations",
+      "purpose",
+      "task_type"
+    ],
+    "properties": {
+      "origin": {
+        "type": "object",
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          }
+        }
+      },
+      "destinations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "stop_id",
+            "lat",
+            "lon"
+          ],
+          "properties": {
+            "stop_id": {
+              "type": "string"
+            },
+            "lat": {
+              "type": "number"
+            },
+            "lon": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "purpose": {
+        "type": "string",
+        "minLength": 1
+      },
+      "task_type": {
+        "const": "transportation.evacuation.plan"
+      }
+    }
+  },
+  "completed_result": {
+    "type": "object",
+    "required": [
+      "routes",
+      "road_state_version",
+      "valid_until",
+      "task_type"
+    ],
+    "properties": {
+      "routes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "destination_id",
+            "route_id",
+            "geometry",
+            "eta_s"
+          ],
+          "properties": {
+            "destination_id": {
+              "type": "string"
+            },
+            "route_id": {
+              "type": "string"
+            },
+            "geometry": {
+              "type": "object",
+              "required": [
+                "type",
+                "coordinates"
+              ],
+              "properties": {
+                "type": {
+                  "const": "LineString"
+                },
+                "coordinates": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            },
+            "eta_s": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "road_state_version": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "valid_until": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "task_type": {
+        "const": "transportation.evacuation.plan"
+      }
+    }
+  }
+}

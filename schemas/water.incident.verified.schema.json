@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "water.incident.verified",
+  "x-kind": "event",
+  "x-relationship_id": "R20",
+  "x-direction": "W1 -> C1",
+  "x-phase": 2,
+  "payload": {
+    "type": "object",
+    "required": [
+      "asset_id",
+      "zone_id",
+      "category",
+      "observed_at",
+      "severity",
+      "source_ref"
+    ],
+    "properties": {
+      "asset_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "zone_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1
+      },
+      "observed_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "severity": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source_ref": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

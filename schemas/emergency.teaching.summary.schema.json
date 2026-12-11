@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emergency.teaching.summary",
+  "x-kind": "event",
+  "x-relationship_id": "R23",
+  "x-direction": "C5 -> ED1",
+  "x-phase": 2,
+  "payload": {
+    "type": "object",
+    "required": [
+      "dataset_id",
+      "category",
+      "window_start",
+      "window_end",
+      "summary",
+      "approval_ref",
+      "source_ref",
+      "data_kind"
+    ],
+    "properties": {
+      "dataset_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1
+      },
+      "window_start": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "window_end": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "approval_ref": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source_ref": {
+        "type": "string",
+        "minLength": 1
+      },
+      "data_kind": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "3.0",
+  "message_id": "f0e7dc03-eb47-45a2-8bd4-32d54d87dc6d",
+  "message_type": "event",
+  "source_module": "emergency",
+  "source_agent_id": "emergency.resource-dispatch",
+  "target_module": "platform",
+  "correlation_id": "cc3538eb-079e-4308-ad42-725ee97fff92",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-medical-01",
+  "payload": {
+    "object_id": "AMB-DEMO-02",
+    "sequence": 1,
+    "observed_at": "2026-12-11T16:07:25+03:00",
+    "status": "en_route",
+    "route_id": "ROUTE-408314"
+  },
+  "event_type": "emergency.crew.position",
+  "incident_id": "INC-20261211-0001",
+  "location": {
+    "lat": 31.527331999999998,
+    "lon": 35.095516
+  }
+}

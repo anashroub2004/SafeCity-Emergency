@@ -1,0 +1,19 @@
+{
+  "schema_version": "3.0",
+  "message_id": "0f24b364-f313-453a-8e3d-c5f02385cf48",
+  "message_type": "task_ack",
+  "source_module": "water",
+  "source_agent_id": "water.pressure-flow",
+  "target_module": "emergency",
+  "correlation_id": "c96dd03f-90d5-40f8-8759-350c0db7a4ed",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-building-fire",
+  "payload": {
+    "task_type": "water.hydrant.assess"
+  },
+  "relationship_id": "R20",
+  "task_id": "d34ad24a-91fe-4a46-90da-45f9d4320fd0",
+  "incident_id": "INC-20261211-0002",
+  "status": "accepted"
+}

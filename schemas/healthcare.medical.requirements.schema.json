@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "healthcare.medical.requirements",
+  "x-kind": "event",
+  "x-relationship_id": "R11",
+  "x-direction": "H1 -> C3",
+  "x-phase": 1,
+  "payload": {
+    "type": "object",
+    "required": [
+      "patient_count",
+      "care_needs",
+      "assessment_state",
+      "source_ref"
+    ],
+    "properties": {
+      "patient_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "care_needs": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "assessment_state": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source_ref": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

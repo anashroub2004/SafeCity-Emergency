@@ -1,0 +1,24 @@
+{
+  "schema_version": "3.0",
+  "message_id": "95f51bd9-372d-42e2-9c33-22cc7c224028",
+  "message_type": "task_request",
+  "source_module": "healthcare",
+  "source_agent_id": "healthcare.preparation-handover",
+  "target_module": "emergency",
+  "correlation_id": "cc3538eb-079e-4308-ad42-725ee97fff92",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-medical-01",
+  "payload": {
+    "task_type": "emergency.resource.dispatch",
+    "reservation_id": "RSV-1879028C",
+    "plan_id": "PLAN-DEMO-01",
+    "plan_version": 1,
+    "approval_ref": "APR-H5-7D961A",
+    "route_id": "ROUTE-H-C389AF",
+    "road_state_version": 1
+  },
+  "relationship_id": "R11",
+  "task_id": "41ad9a4f-42b9-4260-8f1f-3e8c0f735f18",
+  "incident_id": "INC-20261211-0001"
+}

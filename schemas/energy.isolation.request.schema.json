@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "energy.isolation.request",
+  "x-kind": "task",
+  "x-relationship_id": "R16",
+  "x-direction": "C3 -> E5",
+  "x-phase": 2,
+  "request": {
+    "type": "object",
+    "required": [
+      "facility_id",
+      "reason",
+      "approval_ref",
+      "requested_at",
+      "task_type"
+    ],
+    "properties": {
+      "facility_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1
+      },
+      "approval_ref": {
+        "type": "string",
+        "minLength": 1
+      },
+      "requested_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "task_type": {
+        "const": "energy.isolation.request"
+      }
+    }
+  },
+  "completed_result": {
+    "type": "object",
+    "required": [
+      "facility_id",
+      "isolation_state",
+      "effective_at",
+      "approval_ref",
+      "source_ref",
+      "task_type"
+    ],
+    "properties": {
+      "facility_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "isolation_state": {
+        "type": "string",
+        "minLength": 1
+      },
+      "effective_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "approval_ref": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source_ref": {
+        "type": "string",
+        "minLength": 1
+      },
+      "task_type": {
+        "const": "energy.isolation.request"
+      }
+    }
+  }
+}

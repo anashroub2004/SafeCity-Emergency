@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emergency.resource.reserve",
+  "x-kind": "task",
+  "x-relationship_id": "R11",
+  "x-direction": "H4 -> C4",
+  "x-phase": 1,
+  "request": {
+    "type": "object",
+    "required": [
+      "plan_id",
+      "plan_version",
+      "resource_type",
+      "requested_until",
+      "task_type"
+    ],
+    "properties": {
+      "plan_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "plan_version": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "resource_type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "requested_until": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "task_type": {
+        "const": "emergency.resource.reserve"
+      }
+    }
+  },
+  "completed_result": {
+    "type": "object",
+    "required": [
+      "reservation_id",
+      "resource_id",
+      "expires_at",
+      "task_type"
+    ],
+    "properties": {
+      "reservation_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "resource_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "expires_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "task_type": {
+        "const": "emergency.resource.reserve"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "3.0",
+  "message_id": "d91bca2e-22d5-48b5-a417-d4b9585852e4",
+  "message_type": "task_ack",
+  "source_module": "transportation",
+  "source_agent_id": "transportation.transportation-coordination",
+  "target_module": "emergency",
+  "correlation_id": "cc3538eb-079e-4308-ad42-725ee97fff92",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-medical-01",
+  "payload": {
+    "task_type": "transportation.route.plan"
+  },
+  "relationship_id": "R05",
+  "task_id": "da9c8e1c-9c55-469d-a6d3-a0a2d8b80a33",
+  "incident_id": "INC-20261211-0001",
+  "status": "accepted"
+}

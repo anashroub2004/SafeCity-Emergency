@@ -1,0 +1,35 @@
+{
+  "_note": "Synthetic demo data only. No real locations of crews, people or patients. Coordinates follow the shared fixture area (WGS84).",
+  "resources": [
+    {"resource_id": "AMB-DEMO-01", "resource_type": "ambulance", "name": "Ambulance 1 (Station North)", "lat": 31.5402, "lon": 35.0861},
+    {"resource_id": "AMB-DEMO-02", "resource_type": "ambulance", "name": "Ambulance 2 (Station South)", "lat": 31.5250, "lon": 35.0950},
+    {"resource_id": "CREW-FIRE-01", "resource_type": "response_crew", "name": "Fire crew 1", "lat": 31.5380, "lon": 35.0920},
+    {"resource_id": "CREW-FIRE-02", "resource_type": "response_crew", "name": "Fire crew 2", "lat": 31.5220, "lon": 35.1050},
+    {"resource_id": "CREW-RESCUE-01", "resource_type": "response_crew", "name": "Rescue crew 1", "lat": 31.5450, "lon": 35.1000}
+  ],
+  "facilities": [
+    {"facility_id": "FAC-DEMO-02", "name": "Residential building (non-critical, synthetic)", "lat": 31.5305, "lon": 35.1002}
+  ],
+  "evacuation_points": [
+    {"stop_id": "EVAC-DEMO-01", "lat": 31.5360, "lon": 35.1060},
+    {"stop_id": "EVAC-DEMO-02", "lat": 31.5260, "lon": 35.0960}
+  ],
+  "demo_reports": {
+    "SCN-medical-01": {
+      "text": "Two cars collided at the main junction. Two people are injured, one is unconscious and bleeding.",
+      "category_hint": "road_accident",
+      "location": {"lat": 31.5326, "lon": 35.0998}
+    },
+    "SCN-medical-01-duplicate": {
+      "text": "Car crash at the junction, people hurt, please send an ambulance.",
+      "category_hint": "road_accident",
+      "location": {"lat": 31.5328, "lon": 35.0995}
+    },
+    "SCN-building-fire": {
+      "text": "Heavy smoke and flames from the third floor of a residential building. One person has burns and others may still be inside.",
+      "category_hint": "building_fire",
+      "location": {"lat": 31.5305, "lon": 35.1002},
+      "facility_id": "FAC-DEMO-02"
+    }
+  }
+}

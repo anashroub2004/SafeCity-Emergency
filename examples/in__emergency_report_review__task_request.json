@@ -1,0 +1,26 @@
+{
+  "schema_version": "3.0",
+  "message_id": "45a196cc-fbc5-4450-bc9c-46298c9797ce",
+  "message_type": "task_request",
+  "source_module": "waste",
+  "source_agent_id": "waste.citizen-reports",
+  "target_module": "emergency",
+  "correlation_id": "d8d9f5a1-fd57-4220-aa20-0a83b7a60acc",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-local-dev",
+  "payload": {
+    "task_type": "emergency.report.review",
+    "report_id": "WR-D068E1",
+    "source_ref": "FIX-WASTE-SMOKE-01",
+    "category": "smoke",
+    "observed_at": "2026-12-11T16:07:25+03:00",
+    "reliability": 0.6
+  },
+  "relationship_id": "R26",
+  "task_id": "2db59e58-72a8-4233-a65d-967da0c787a9",
+  "location": {
+    "lat": 31.5372,
+    "lon": 35.0942
+  }
+}

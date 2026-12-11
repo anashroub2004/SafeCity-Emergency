@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emergency.incident.verified",
+  "x-kind": "event",
+  "x-relationship_id": "R11",
+  "x-direction": "C3 -> H1",
+  "x-phase": 1,
+  "payload": {
+    "type": "object",
+    "required": [
+      "category",
+      "observed_at",
+      "source_kind",
+      "reliability",
+      "patient_count",
+      "critical_count",
+      "care_needs"
+    ],
+    "properties": {
+      "category": {
+        "type": "string",
+        "minLength": 1
+      },
+      "observed_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "source_kind": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reliability": {
+        "type": "number",
+        "minimum": 0
+      },
+      "patient_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "critical_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "care_needs": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

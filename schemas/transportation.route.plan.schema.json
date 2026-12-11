@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "transportation.route.plan",
+  "x-kind": "task",
+  "x-relationship_id": "R05",
+  "x-direction": "C4 -> T5",
+  "x-phase": 1,
+  "request": {
+    "type": "object",
+    "required": [
+      "origin",
+      "destination",
+      "mode",
+      "purpose",
+      "task_type"
+    ],
+    "properties": {
+      "origin": {
+        "type": "object",
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          }
+        }
+      },
+      "destination": {
+        "type": "object",
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          }
+        }
+      },
+      "mode": {
+        "type": "string",
+        "minLength": 1
+      },
+      "purpose": {
+        "type": "string",
+        "minLength": 1
+      },
+      "stops": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "stop_id",
+            "lat",
+            "lon"
+          ],
+          "properties": {
+            "stop_id": {
+              "type": "string"
+            },
+            "lat": {
+              "type": "number"
+            },
+            "lon": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "avoid_segment_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "vehicle_capacity_kg": {
+        "type": "number",
+        "minimum": 0
+      },
+      "task_type": {
+        "const": "transportation.route.plan"
+      }
+    }
+  },
+  "completed_result": {
+    "type": "object",
+    "required": [
+      "route_id",
+      "geometry",
+      "eta_s",
+      "road_state_version",
+      "valid_until",
+      "task_type"
+    ],
+    "properties": {
+      "route_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "geometry": {
+        "type": "object",
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "properties": {
+          "type": {
+            "const": "LineString"
+          },
+          "coordinates": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "eta_s": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "road_state_version": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "valid_until": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "ordered_stop_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "task_type": {
+        "const": "transportation.route.plan"
+      }
+    }
+  }
+}

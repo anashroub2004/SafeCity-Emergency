@@ -1,0 +1,122 @@
+{
+  "transportation.route.plan": {
+    "kind": "task",
+    "relationship_id": "R05",
+    "direction": "C4 -> T5",
+    "phase": 1
+  },
+  "transportation.road.closed": {
+    "kind": "event",
+    "relationship_id": "R05",
+    "direction": "T2 -> C4",
+    "phase": 1
+  },
+  "transportation.road.reopened": {
+    "kind": "event",
+    "relationship_id": "R05",
+    "direction": "T2 -> C4",
+    "phase": 1
+  },
+  "transportation.evacuation.plan": {
+    "kind": "task",
+    "relationship_id": "R05",
+    "direction": "C3 -> T5",
+    "phase": 2
+  },
+  "emergency.incident.verified": {
+    "kind": "event",
+    "relationship_id": "R11",
+    "direction": "C3 -> H1",
+    "phase": 1
+  },
+  "healthcare.medical.requirements": {
+    "kind": "event",
+    "relationship_id": "R11",
+    "direction": "H1 -> C3",
+    "phase": 1
+  },
+  "emergency.resource.reserve": {
+    "kind": "task",
+    "relationship_id": "R11",
+    "direction": "H4 -> C4",
+    "phase": 1
+  },
+  "healthcare.transport.plan": {
+    "kind": "event",
+    "relationship_id": "R11",
+    "direction": "H5 -> C4",
+    "phase": 1
+  },
+  "emergency.resource.dispatch": {
+    "kind": "task",
+    "relationship_id": "R11",
+    "direction": "H5 -> C4",
+    "phase": 1
+  },
+  "healthcare.transport.invalidated": {
+    "kind": "event",
+    "relationship_id": "R11",
+    "direction": "H5 -> C4",
+    "phase": 1
+  },
+  "healthcare.handover.completed": {
+    "kind": "event",
+    "relationship_id": "R11",
+    "direction": "H5 -> C3",
+    "phase": 1
+  },
+  "energy.isolation.request": {
+    "kind": "task",
+    "relationship_id": "R16",
+    "direction": "C3 -> E5",
+    "phase": 2
+  },
+  "energy.supply.status": {
+    "kind": "event",
+    "relationship_id": "R16",
+    "direction": "E1 -> C3",
+    "phase": 2
+  },
+  "water.incident.verified": {
+    "kind": "event",
+    "relationship_id": "R20",
+    "direction": "W1 -> C1",
+    "phase": 2
+  },
+  "water.quality.alert": {
+    "kind": "event",
+    "relationship_id": "R20",
+    "direction": "W2 -> C1",
+    "phase": 2
+  },
+  "water.hydrant.assess": {
+    "kind": "task",
+    "relationship_id": "R20",
+    "direction": "C3 -> W1",
+    "phase": 2
+  },
+  "emergency.teaching.summary": {
+    "kind": "event",
+    "relationship_id": "R23",
+    "direction": "C5 -> ED1",
+    "phase": 2
+  },
+  "emergency.report.review": {
+    "kind": "task",
+    "relationship_id": "R26",
+    "direction": "B2 -> C1",
+    "phase": 2
+  },
+  "emergency.incident.status": {
+    "kind": "event",
+    "relationship_id": "R26",
+    "direction": "C3 -> B5",
+    "phase": 2
+  },
+  "emergency.crew.position": {
+    "kind": "event",
+    "relationship_id": null,
+    "direction": "C4 -> platform",
+    "phase": 0
+  }
+}

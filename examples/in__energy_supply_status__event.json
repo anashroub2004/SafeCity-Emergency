@@ -1,0 +1,24 @@
+{
+  "schema_version": "3.0",
+  "message_id": "6b64d35e-a5b4-43e5-a560-139f16c68e5e",
+  "message_type": "event",
+  "source_module": "energy",
+  "source_agent_id": "energy.energy-monitoring",
+  "target_module": "emergency",
+  "correlation_id": "c96dd03f-90d5-40f8-8759-350c0db7a4ed",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-building-fire",
+  "payload": {
+    "facility_id": "FAC-DEMO-02",
+    "supply_state": "unavailable",
+    "backup_state": "unavailable",
+    "available_kw": 0,
+    "observed_at": "2026-12-11T16:07:25+03:00",
+    "valid_until": "2026-12-11T16:17:25+03:00",
+    "source_ref": "FIX-POWER-02"
+  },
+  "relationship_id": "R16",
+  "event_type": "energy.supply.status",
+  "incident_id": "INC-20261211-0002"
+}

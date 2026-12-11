@@ -1,0 +1,29 @@
+{
+  "schema_version": "3.0",
+  "message_id": "905ec575-c4b8-4e1c-b149-9fe4605efd72",
+  "message_type": "task_request",
+  "source_module": "emergency",
+  "source_agent_id": "emergency.resource-dispatch",
+  "target_module": "transportation",
+  "correlation_id": "cc3538eb-079e-4308-ad42-725ee97fff92",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-medical-01",
+  "payload": {
+    "task_type": "transportation.route.plan",
+    "origin": {
+      "lat": 31.538,
+      "lon": 35.092
+    },
+    "destination": {
+      "lat": 31.5326,
+      "lon": 35.0998
+    },
+    "mode": "response",
+    "purpose": "CREW-FIRE-01 to INC-20261211-0001"
+  },
+  "relationship_id": "R05",
+  "task_id": "da9c8e1c-9c55-469d-a6d3-a0a2d8b80a33",
+  "incident_id": "INC-20261211-0001",
+  "priority": "P1"
+}

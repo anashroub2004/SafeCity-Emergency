@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "energy.supply.status",
+  "x-kind": "event",
+  "x-relationship_id": "R16",
+  "x-direction": "E1 -> C3",
+  "x-phase": 2,
+  "payload": {
+    "type": "object",
+    "required": [
+      "facility_id",
+      "supply_state",
+      "backup_state",
+      "available_kw",
+      "observed_at",
+      "valid_until",
+      "source_ref"
+    ],
+    "properties": {
+      "facility_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "supply_state": {
+        "type": "string",
+        "minLength": 1
+      },
+      "backup_state": {
+        "type": "string",
+        "minLength": 1
+      },
+      "available_kw": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "observed_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "valid_until": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "source_ref": {
+        "type": "string",
+        "minLength": 1
+      },
+      "asset_id": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

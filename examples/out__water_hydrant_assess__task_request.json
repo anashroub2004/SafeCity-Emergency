@@ -1,0 +1,28 @@
+{
+  "schema_version": "3.0",
+  "message_id": "6f7796cf-10be-4a62-a9c8-3b9326e889fa",
+  "message_type": "task_request",
+  "source_module": "emergency",
+  "source_agent_id": "emergency.crisis-coordination",
+  "target_module": "water",
+  "correlation_id": "c96dd03f-90d5-40f8-8759-350c0db7a4ed",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-building-fire",
+  "payload": {
+    "task_type": "water.hydrant.assess",
+    "incident_point": {
+      "lat": 31.5305,
+      "lon": 35.1002
+    },
+    "radius_m": 200
+  },
+  "relationship_id": "R20",
+  "task_id": "d34ad24a-91fe-4a46-90da-45f9d4320fd0",
+  "incident_id": "INC-20261211-0002",
+  "priority": "P1",
+  "location": {
+    "lat": 31.5305,
+    "lon": 35.1002
+  }
+}

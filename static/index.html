@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeCity Emergency</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="/static/citizen.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#home"><span class="dot">+</span> SafeCity Emergency</a>
+  <button class="back hidden" id="backBtn">&larr; Home</button>
+</header>
+<button class="alert-strip hidden" id="alertStrip"></button>
+
+<!-- EMERGENCY ALERT (one message to everyone inside the warning radius) -->
+<div class="alert-modal hidden" id="alertModal" role="alertdialog" aria-modal="true" aria-labelledby="amTitle">
+  <div class="alert-box" id="alertBox">
+    <div class="am-head"><span id="amIcon">&#128226;</span><div><b id="amKind">Emergency alert</b><div class="am-ar" dir="rtl" lang="ar" id="amKindAr">تنبيه طوارئ</div></div></div>
+    <h2 id="amTitle"></h2>
+    <p class="am-ar am-msg" dir="rtl" lang="ar" id="amAr"></p>
+    <p class="am-msg" id="amEn"></p>
+    <div class="am-meta" id="amMeta"></div>
+    <button class="btn" id="amOk">OK, I understand</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<main class="wrap" id="v-home">
+  <section class="card alerts-card" id="alertsCard">
+    <div class="alerts-head">
+      <h2>Alerts near you</h2>
+      <button class="linkbtn small" id="alertLocBtn">&#128205; Use my location</button>
+    </div>
+    <p class="small muted" id="alertWhere">Showing alerts for the demo area.</p>
+    <div id="alertList"><p class="muted small">No emergency alerts right now.</p></div>
+    <button class="linkbtn small hidden" id="notifyBtn">&#128276; Turn on alert sound and notifications</button>
+  </section>
+  <section class="hero">
+    <h1>Need help right now?</h1>
+    <p class="muted">Tell us what is happening. Our AI agents check it in seconds and send the right team.</p>
+    <button class="sos" id="startBtn"><div><span>&#128680;</span>Report an<br>emergency</div></button>
+  </section>
+  <div class="notice">Demo app with simulated data. In a real emergency, always call your local emergency number.</div>
+  <section class="card" style="margin-top:16px" id="myReports">
+    <h2>Your reports</h2>
+    <div id="reportList"><p class="muted small">No reports yet.</p></div>
+  </section>
+  <p class="footer-links">Smart City Multi-Agent Ecosystem &middot; Emergency module &middot;
+    <a href="/admin">Admin panel</a> &middot; <a href="/developer">Developer console</a></p>
+</main>
+
+<!-- REPORT FLOW -->
+<main class="wrap hidden" id="v-report">
+  <div class="progress"><i id="p1"></i><i id="p2"></i><i id="p3"></i></div>
+
+  <section id="step1">
+    <h1>What is happening?</h1>
+    <p class="muted">Choose the closest option.</p>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section id="step2" class="hidden">
+    <h1 id="s2title">Tell us more</h1>
+    <p class="muted">Tap everything that applies.</p>
+    <div class="chips" id="chips"></div>
+    <label class="q">How many people are hurt?</label>
+    <div class="seg" id="hurt">
+      <button data-n="0">0</button><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3+</button>
+    </div>
+    <label class="q">Anything else? <span class="muted small">(optional)</span></label>
+    <textarea id="extra" placeholder="For example: third floor, the building next to the school"></textarea>
+    <button class="btn" id="toStep3">Next: location</button>
+  </section>
+
+  <section id="step3" class="hidden">
+    <h1>Where is it?</h1>
+    <p class="muted">Tap the map to place the pin where help is needed.</p>
+    <div id="pickMap"></div>
+    <div class="loc-row">
+      <span class="small muted" id="locText">Pin set</span>
+      <button class="linkbtn" id="myLoc">&#128205; Use my location</button>
+    </div>
+    <button class="btn" id="sendBtn">Send report</button>
+  </section>
+</main>
+
+<!-- TRACKING -->
+<main class="wrap wide hidden" id="v-track">
+  <div class="track-grid">
+    <div>
+      <section class="card status" id="statusCard">
+        <div class="ref" id="tRef"></div>
+        <h1 id="tHead">Checking your report</h1>
+        <p class="muted small" id="tSummary"></p>
+      </section>
+      <section class="card">
+        <h2>Progress</h2>
+        <ol class="steps" id="tSteps"></ol>
+      </section>
+      <section class="card">
+        <h2>Stay safe</h2>
+        <div id="tWarning"></div>
+        <ul class="tips" id="tTips"></ul>
+      </section>
+    </div>
+    <div>
+      <section class="card">
+        <h2>Live map</h2>
+        <div id="trackMap"></div>
+      </section>
+      <section class="card">
+        <h2>Behind the scenes</h2>
+        <p class="flow">Five AI agents work together on your report. Each line shows what the agent did last.</p>
+        <div id="tAgents"></div>
+      </section>
+      <section class="card">
+        <h2>City services helping</h2>
+        <p class="flow">Messages go through the Smart City Integration Hub to other city teams.</p>
+        <div class="services" id="tServices"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="/static/citizen.js"></script>
+</body>
+</html>

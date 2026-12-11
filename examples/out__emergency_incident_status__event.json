@@ -1,0 +1,21 @@
+{
+  "schema_version": "3.0",
+  "message_id": "5ce4fd64-e0f5-4e1d-9a46-8f89c2b6593f",
+  "message_type": "event",
+  "source_module": "emergency",
+  "source_agent_id": "emergency.crisis-coordination",
+  "target_module": "waste",
+  "correlation_id": "41058fa3-ad3c-4067-a508-5a6c2a6d2092",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-local-dev",
+  "payload": {
+    "report_id": "WR-D068E1",
+    "incident_state": "verified",
+    "collection_hold": true,
+    "observed_at": "2026-12-11T16:07:25+03:00"
+  },
+  "relationship_id": "R26",
+  "event_type": "emergency.incident.status",
+  "incident_id": "INC-20261211-0003"
+}

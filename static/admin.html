@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin panel | SafeCity Emergency</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="/static/citizen.css">
+  <style>
+    .wrap.admin { max-width: 1280px; }
+    .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 14px; }
+    .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+    .kpi b { display: block; font-size: 30px; line-height: 1.1; }
+    .kpi span { color: var(--muted); font-size: 13.5px; }
+    .grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; align-items: start; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 1000px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid2, .grid3 { grid-template-columns: 1fr; } }
+    #adminMap { height: 420px; border-radius: 14px; border: 1px solid var(--line); }
+    .row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .row:first-child { border-top: 0; }
+    .row .grow { flex: 1; min-width: 0; }
+    .row .ic { font-size: 22px; width: 32px; text-align: center; }
+    .scroll { max-height: 420px; overflow: auto; }
+    .feed .row { align-items: flex-start; font-size: 14px; }
+    .time { color: var(--muted); font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .sys { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sys .pill { background: var(--bg); color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+    a.inc { color: inherit; text-decoration: none; }
+    a.inc:hover b { color: var(--blue); }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="/"><span class="dot">+</span> SafeCity Emergency <span class="muted small" style="font-weight:500">&middot; Admin panel</span></a>
+  <div class="sys" id="sys"></div>
+</header>
+
+<main class="wrap admin">
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid2">
+    <section class="card"><h2>Live city map</h2><div id="adminMap"></div></section>
+    <section class="card"><h2>Emergencies</h2><div class="scroll" id="incidents"></div></section>
+  </div>
+
+  <section class="card"><h2>Public alerts sent</h2><p class="flow">One message from the Public Alerts agent (C5) to everyone inside the warning area. Simulated broadcast to the citizen app.</p><div id="alerts"></div></section>
+
+  <div class="grid3">
+    <section class="card"><h2>AI agents at work</h2><div class="scroll feed" id="activity"></div></section>
+    <section class="card"><h2>Automatic decisions</h2><p class="flow">Actions the agents approved and logged automatically.</p><div class="scroll" id="decisions"></div></section>
+    <section class="card">
+      <h2>City services</h2><p class="flow">Latest exchange with each Smart City module through the Hub.</p><div id="services"></div>
+      <h2 style="margin-top:18px">Teams</h2><div id="teams"></div>
+    </section>
+  </div>
+  <p class="footer-links"><a href="/">Citizen app</a> &middot; <a href="/developer">Developer console</a></p>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const t = (iso) => (iso ? iso.slice(11, 16) : '');
+const ICON = { building_fire: '\u{1F525}', fire: '\u{1F525}', road_accident: '\u{1F697}', medical: '\u{1F691}', hazmat: '☣️', flood: '\u{1F30A}',
+  suspected_smoke: '\u{1F4A8}', water_quality: '\u{1F4A7}', water_incident: '\u{1F4A7}', other: '❓' };
+const AGENT_ICON = { C1: '\u{1F4CB}', C2: '\u{1F4C8}', C3: '\u{1F9ED}', C4: '\u{1F692}', C5: '\u{1F4E2}' };
+const SVC_ICON = { Transportation: '\u{1F6A6}', Healthcare: '\u{1F3E5}', Energy: '⚡', Water: '\u{1F4A7}', Waste: '♻️', Education: '\u{1F393}' };
+const HAS_MAP = typeof window.L !== 'undefined';
+let map = null, layer = null;
+if (HAS_MAP) {
+  map = L.map('adminMap').setView([31.5325, 35.0985], 15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  layer = L.layerGroup().addTo(map);
+} else { $('adminMap').innerHTML = '<p class="muted small" style="padding:14px">Map could not load.</p>'; }
+
+function render(d) {
+  const s = d.system;
+  $('sys').innerHTML = `<span class="pill">Hub: ${esc(s.hub)}</span><span class="pill">AI: ${esc(s.llm_model ? s.llm + ' · ' + s.llm_model : 'rule-based')}</span>` +
+    `<span class="pill">Approvals: ${esc(s.approval_mode)}</span>`;
+  const k = d.kpis;
+  $('kpis').innerHTML = [[k.active, 'Active emergencies'], [k.on_the_way, 'Teams on the way'], [k.available, 'Teams available'],
+    [k.reports_today, 'Reports today'], [k.alerts, 'Active public alerts'], [k.auto_decisions, 'Automatic decisions']].map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
+
+  $('incidents').innerHTML = d.incidents.map((i) => `<a class="inc" href="/#track/${esc(i.incident_id)}" target="_blank"><div class="row"><div class="ic">${ICON[i.category] || '❓'}</div>` +
+    `<div class="grow"><b>${esc(i.category.replace(/_/g, ' '))}</b> <span class="sev ${esc(i.severity)}">${esc(i.severity)}</span>` +
+    `<div class="small muted">${esc(i.incident_id)} · ${i.report_count} report(s) · ${i.patient_count} hurt · ${t(i.created_at)}</div></div>` +
+    `<span class="pill ${i.state === 'closed' ? 'ok' : i.tone === 'wait' ? 'wait' : ''}">${esc(i.state === 'closed' ? 'Resolved' : i.label.split(' · ')[0])}</span></div></a>`).join('') ||
+    '<p class="muted small">No emergencies yet.</p>';
+
+  $('activity').innerHTML = d.activity.map((a) => `<div class="row"><div class="ic">${AGENT_ICON[a.short] || ''}</div><div class="grow"><b>${esc(a.agent)}</b>` +
+    `${a.ai ? '<span class="ai">AI</span>' : ''}<div class="small muted">${esc(a.summary)}</div></div><span class="time">${t(a.at)}</span></div>`).join('') ||
+    '<p class="muted small">Waiting for the first report.</p>';
+
+  $('decisions').innerHTML = d.decisions.map((x) => `<div class="row"><div class="grow"><b>${esc(x.action)}</b><div class="small muted">${esc(x.incident_id)}</div></div>` +
+    `<span class="pill ${x.status === 'approved' ? 'ok' : x.status === 'pending' ? 'wait' : ''}">${x.status === 'approved' ? (x.by === 'auto-policy' ? 'Auto-approved' : 'Approved') : esc(x.status)}</span>` +
+    `<span class="time">${t(x.at)}</span></div>`).join('') || '<p class="muted small">No decisions yet.</p>';
+
+  $('alerts').innerHTML = d.alerts.map((a) => `<div class="row"><div class="ic">${a.status === 'all_clear' ? '\u2705' : '\u{1F4E2}'}</div><div class="grow"><b>${esc(a.title)}</b>` +
+    `${a.decided_by === 'llm' ? '<span class="ai">AI</span>' : ''}<div class="small muted">${esc(a.incident_id)} · area ${a.radius_m} m</div>` +
+    `<div dir="rtl" lang="ar" class="small" style="text-align:right">${esc(a.message_ar)}</div><div class="small">${esc(a.message_en)}</div></div>` +
+    `<span class="pill ${a.status === 'all_clear' ? 'ok' : ''}">${a.status === 'all_clear' ? 'All clear sent' : 'Active'}</span><span class="time">${t(a.sent_at)}</span></div>`).join('') ||
+    '<p class="muted small">No public alerts yet.</p>';
+
+  $('services').innerHTML = d.services.map((x) => `<div class="row"><div class="ic">${SVC_ICON[x.name] || ''}</div><div class="grow"><b>${esc(x.name)}</b>` +
+    `<div class="small muted">${esc(x.note)}</div></div><span class="time">${t(x.at)}</span></div>`).join('') || '<p class="muted small">No exchanges yet.</p>';
+
+  $('teams').innerHTML = d.teams.map((x) => `<div class="row"><div class="ic">${x.type === 'ambulance' ? '\u{1F691}' : '\u{1F692}'}</div><div class="grow">${esc(x.name)}</div>` +
+    `<span class="pill ${x.status === 'available' ? 'ok' : x.status === 'reserved' ? 'wait' : ''}">${esc(x.status)}</span></div>`).join('');
+
+  if (HAS_MAP) {
+    layer.clearLayers();
+    d.alerts.filter((a) => a.status === 'released').forEach((a) => L.circle([a.location.lat, a.location.lon], { radius: a.radius_m, color: '#d68a00', weight: 1.5, fillOpacity: 0.08, dashArray: '6 6' })
+      .bindTooltip(`Alert area ${a.radius_m} m`).addTo(layer));
+    d.incidents.filter((i) => i.state !== 'closed').forEach((i) => L.circleMarker([i.lat, i.lon], { radius: 10, color: '#fff', weight: 3, fillColor: '#e5383b', fillOpacity: 1 })
+      .bindTooltip(`${i.incident_id} · ${i.category.replace(/_/g, ' ')}`).addTo(layer));
+    d.routes.forEach((r) => L.polyline(r.geometry.coordinates.map(([lon, lat]) => [lat, lon]), { color: '#2f6fed', weight: 4, opacity: 0.6 }).addTo(layer));
+    d.teams.forEach((x) => L.marker([x.lat, x.lon], { icon: L.divIcon({ className: '', html: `<div style="font-size:22px;opacity:${x.status === 'available' ? 0.55 : 1}">${x.type === 'ambulance' ? '\u{1F691}' : '\u{1F692}'}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] }) })
+      .bindTooltip(`${x.name} · ${x.status}`).addTo(layer));
+  }
+}
+async function refresh() { try { render(await (await fetch('/api/admin')).json()); } catch (e) { console.warn(e); } }
+refresh(); setInterval(refresh, 2000);
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "_note": "Used ONLY by the local mock partners (app/mock_partners.py) for offline development. In integration tests the real partner teams answer through the Hub. Values copy the shared fixtures in Shared Technical Reference §9.",
+  "hospitals": [
+    {"facility_id": "FAC-DEMO-01", "name": "Hospital A (synthetic)", "lat": 31.5290, "lon": 35.0870},
+    {"facility_id": "HOSP-DEMO-02", "name": "Hospital B (synthetic)", "lat": 31.5350, "lon": 35.1100}
+  ],
+  "energy": {
+    "FAC-DEMO-01": {"source_ref": "FIX-POWER-01", "protected": true, "supply_state": "unavailable", "backup_state": "unknown", "available_kw": null},
+    "FAC-DEMO-02": {"source_ref": "FIX-POWER-02", "protected": false, "supply_state": "available", "backup_state": "unavailable", "available_kw": 20}
+  },
+  "hydrants": [
+    {"hydrant_id": "HYD-DEMO-01", "zone_id": "ZONE-DEMO-01", "source_ref": "FIX-HYDRANT-01", "location": {"lat": 31.53, "lon": 35.10}, "pressure_kpa": 200}
+  ],
+  "road_segments": [
+    {"segment_id": "SEG-DEMO-01", "geometry": {"type": "LineString", "coordinates": [[35.0930, 31.5360], [35.0975, 31.5335]]}}
+  ],
+  "evacuation_points": [
+    {"stop_id": "EVAC-DEMO-01", "lat": 31.5360, "lon": 35.1060},
+    {"stop_id": "EVAC-DEMO-02", "lat": 31.5260, "lon": 35.0960}
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "transportation.road.closed",
+  "x-kind": "event",
+  "x-relationship_id": "R05",
+  "x-direction": "T2 -> C4",
+  "x-phase": 1,
+  "payload": {
+    "type": "object",
+    "required": [
+      "segment_id",
+      "effective_from",
+      "road_state_version",
+      "approval_ref",
+      "effective_until"
+    ],
+    "properties": {
+      "segment_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "effective_from": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "road_state_version": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "approval_ref": {
+        "type": "string",
+        "minLength": 1
+      },
+      "effective_until": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 with explicit offset"
+      },
+      "geometry": {
+        "type": "object",
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "properties": {
+          "type": {
+            "const": "LineString"
+          },
+          "coordinates": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "evidence_ref": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

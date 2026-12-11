@@ -1,0 +1,22 @@
+{
+  "schema_version": "3.0",
+  "message_id": "f3434a36-4087-4c95-aa00-ccebc2ffbef9",
+  "message_type": "task_status",
+  "source_module": "emergency",
+  "source_agent_id": "emergency.resource-dispatch",
+  "target_module": "healthcare",
+  "correlation_id": "cc3538eb-079e-4308-ad42-725ee97fff92",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-medical-01",
+  "payload": {
+    "task_type": "emergency.resource.dispatch",
+    "dispatch_id": "DSP-EC101EAA",
+    "resource_id": "AMB-DEMO-02",
+    "dispatched_at": "2026-12-11T16:07:25+03:00"
+  },
+  "relationship_id": "R11",
+  "task_id": "41ad9a4f-42b9-4260-8f1f-3e8c0f735f18",
+  "incident_id": "INC-20261211-0001",
+  "status": "completed"
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "healthcare.transport.invalidated",
+  "x-kind": "event",
+  "x-relationship_id": "R11",
+  "x-direction": "H5 -> C4",
+  "x-phase": 1,
+  "payload": {
+    "type": "object",
+    "required": [
+      "plan_id",
+      "plan_version",
+      "reservation_id",
+      "reason_code"
+    ],
+    "properties": {
+      "plan_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "plan_version": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "reservation_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reason_code": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

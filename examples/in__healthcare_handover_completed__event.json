@@ -1,0 +1,22 @@
+{
+  "schema_version": "3.0",
+  "message_id": "14f8a812-d491-4fdb-8749-df49b028f3a8",
+  "message_type": "event",
+  "source_module": "healthcare",
+  "source_agent_id": "healthcare.preparation-handover",
+  "target_module": "emergency",
+  "correlation_id": "cc3538eb-079e-4308-ad42-725ee97fff92",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-medical-01",
+  "payload": {
+    "plan_id": "PLAN-DEMO-01",
+    "plan_version": 1,
+    "dispatch_id": "DSP-EC101EAA",
+    "facility_id": "HOSP-DEMO-02",
+    "completed_at": "2026-12-11T16:07:25+03:00"
+  },
+  "relationship_id": "R11",
+  "event_type": "healthcare.handover.completed",
+  "incident_id": "INC-20261211-0001"
+}

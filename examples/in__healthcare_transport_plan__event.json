@@ -1,0 +1,27 @@
+{
+  "schema_version": "3.0",
+  "message_id": "5bcaa541-095f-4086-9e02-e3b61c07ab86",
+  "message_type": "event",
+  "source_module": "healthcare",
+  "source_agent_id": "healthcare.preparation-handover",
+  "target_module": "emergency",
+  "correlation_id": "cc3538eb-079e-4308-ad42-725ee97fff92",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-medical-01",
+  "payload": {
+    "plan_id": "PLAN-DEMO-01",
+    "plan_version": 1,
+    "facility_id": "HOSP-DEMO-02",
+    "route_id": "ROUTE-H-C389AF",
+    "eta_s": 420,
+    "road_state_version": 1,
+    "reception_status": "confirmed",
+    "reservation_id": "RSV-1879028C",
+    "approval_ref": "APR-H5-7D961A",
+    "valid_until": "2026-12-11T16:17:25+03:00"
+  },
+  "relationship_id": "R11",
+  "event_type": "healthcare.transport.plan",
+  "incident_id": "INC-20261211-0001"
+}

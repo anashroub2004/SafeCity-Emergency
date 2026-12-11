@@ -1,0 +1,21 @@
+{
+  "schema_version": "3.0",
+  "message_id": "88309e5e-13f9-49c1-8820-aa4f4338ce1d",
+  "message_type": "task_status",
+  "source_module": "emergency",
+  "source_agent_id": "emergency.intake-assessment",
+  "target_module": "waste",
+  "correlation_id": "d8d9f5a1-fd57-4220-aa20-0a83b7a60acc",
+  "timestamp": "2026-12-11T16:07:25+03:00",
+  "simulated": true,
+  "scenario_id": "SCN-local-dev",
+  "payload": {
+    "task_type": "emergency.report.review",
+    "report_id": "WR-D068E1",
+    "incident_ref": "INC-20261211-0003",
+    "report_state": "verified"
+  },
+  "relationship_id": "R26",
+  "task_id": "2db59e58-72a8-4233-a65d-967da0c787a9",
+  "status": "completed"
+}
