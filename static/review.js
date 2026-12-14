@@ -75,9 +75,12 @@ async function shipped(name) { const r = await fetch(`/api/review-scenario/files
 })();
 
 // ---------------------------------------------------------------- manual entry
+// Arabic-Indic (٠-٩) and Persian (۰-۹) digits typed on an Arabic keyboard count as normal digits.
+const westernDigits = (v) => String(v).replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660)
+  .replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x06F0).replace(/\u066B/g, '.').replace(/\u066C/g, '');
 const F = $('manual');
 const val = (n) => F.elements[n].value.trim();
-const num = (n) => (val(n) === '' ? null : Number(val(n)));
+const num = (n) => (val(n) === '' ? null : Number(westernDigits(val(n))));
 function manualDoc() {
   const doc = {
     schema: 'emergency.review-scenario/1', scenario_id: 'SCN-R11-ambulance-reservation', case: 'manual entry',
@@ -106,7 +109,7 @@ $('download').onclick = () => {
   a.download = 'scenario_manual.json'; a.click();
 };
 function fill(d) {
-  const set = (n, v) => { F.elements[n].value = v ?? ''; };
+  const set = (n, v) => { F.elements[n].value = v ?? ''; };  // values from the JSON files keep 0-9 digits
   set('simulation_time', d.simulation_time);
   const i = d.incident || {};
   set('incident_id', i.incident_id); set('category', i.category); set('severity', i.severity); set('priority', i.priority);

@@ -61,13 +61,13 @@
             <label>Category <select name="category"><option>road_accident</option><option>medical</option><option>building_fire</option><option>fire</option><option>hazmat</option><option>flood</option><option>other</option></select></label>
             <label>Severity <select name="severity"><option>minor</option><option>moderate</option><option selected>major</option><option>critical</option></select></label>
             <label>Priority <select name="priority"><option>P1</option><option selected>P2</option><option>P3</option><option>P4</option></select></label>
-            <label>Patients <input name="patient_count" type="number" min="0" max="500" step="1" required></label>
-            <label>Latitude <input name="lat" type="number" step="any" required></label>
-            <label>Longitude <input name="lon" type="number" step="any" required></label>
+            <label>Patients <input name="patient_count" type="text" inputmode="numeric" dir="ltr" required></label>
+            <label>Latitude <input name="lat" type="text" inputmode="decimal" dir="ltr" required></label>
+            <label>Longitude <input name="lon" type="text" inputmode="decimal" dir="ltr" required></label>
           </fieldset>
           <fieldset><legend>Healthcare H4 request: emergency.resource.reserve</legend>
             <label>plan_id <input name="plan_id" required></label>
-            <label>plan_version <input name="plan_version" type="number" min="1" step="1" required></label>
+            <label>plan_version <input name="plan_version" type="text" inputmode="numeric" dir="ltr" required></label>
             <label>resource_type <select name="resource_type"><option>ambulance</option><option>response_crew</option></select></label>
             <label>requested_until <input name="requested_until" required></label>
           </fieldset>
@@ -76,14 +76,14 @@
               <label>reservation_id <input name="ex_reservation_id"></label>
               <label>resource_id <select name="ex_resource_id"><option>AMB-DEMO-01</option><option>AMB-DEMO-02</option><option>CREW-FIRE-01</option><option>CREW-FIRE-02</option><option>CREW-RESCUE-01</option></select></label>
               <label>plan_id <input name="ex_plan_id"></label>
-              <label>plan_version <input name="ex_plan_version" type="number" min="1" step="1"></label>
+              <label>plan_version <input name="ex_plan_version" type="text" inputmode="numeric" dir="ltr"></label>
               <label class="full">expires_at <input name="ex_expires_at"></label>
             </div>
           </fieldset>
           <fieldset><legend>Expected result (optional, for the check)</legend>
             <label>decision <select name="exp_decision"><option value="">(no check)</option><option>accepted</option><option>rejected</option></select></label>
             <label>reason_code <select name="exp_reason"><option value="">none</option><option>CONFLICT</option><option>INSUFFICIENT_CAPACITY</option><option>INVALID_INPUT</option></select></label>
-            <label>reservations for the plan after <input name="exp_after" type="number" min="0" step="1"></label>
+            <label>reservations for the plan after <input name="exp_after" type="text" inputmode="numeric" dir="ltr"></label>
           </fieldset>
           <button class="btn" type="submit">Run manual entry</button>
           <details class="json"><summary>Equivalent JSON document</summary>

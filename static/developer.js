@@ -1,4 +1,7 @@
 'use strict';
+// Arabic-Indic (٠-٩) and Persian (۰-۹) digits typed on an Arabic keyboard count as normal digits.
+const westernDigits = (v) => String(v).replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660)
+  .replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x06F0).replace(/\u066B/g, '.').replace(/\u066C/g, '');
 // Emergency module dashboard. Polls /api/state and renders map, agent network, activity, approvals,
 // incidents, resources and the Hub message log. No framework: plain JS for easy team editing.
 
@@ -223,7 +226,7 @@ $('reportForm').onsubmit = async (e) => {
   e.preventDefault();
   try {
     await api('/api/reports', { method: 'POST', body: JSON.stringify({
-      text: $('rText').value, lat: parseFloat($('rLat').value), lon: parseFloat($('rLon').value),
+      text: $('rText').value, lat: parseFloat(westernDigits($('rLat').value)), lon: parseFloat(westernDigits($('rLon').value)),
       category_hint: $('rCat').value || null, facility_id: $('rFac').value || null }) });
     $('rText').value = '';
     refresh();
