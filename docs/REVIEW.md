@@ -5,7 +5,7 @@
 | Item | Value |
 |---|---|
 | Repository | https://github.com/anashroub2004/SafeCity-Emergency (public, no access request needed) |
-| Release tag | `v1.1-task1-review`, see [Releases](https://github.com/anashroub2004/SafeCity-Emergency/releases) for the exact commit SHA |
+| Submitted revision | the commit SHA given in the submission message: the latest commit on `main` that contains this file. Release tag `v1.1-task1-review` ([Releases](https://github.com/anashroub2004/SafeCity-Emergency/releases)) points to the same commit |
 | Review page | http://localhost:8003/review after starting the app |
 | Scenario files | [`scenarios/scenario_success.json`](../scenarios/scenario_success.json), [`scenarios/scenario_unavailable.json`](../scenarios/scenario_unavailable.json), plus [`scenarios/scenario_malformed.json`](../scenarios/scenario_malformed.json) for the recovery test |
 | Evidence | screenshots in [`docs/images/review/`](images/review), [run log](evidence/run_log.txt), [test log](evidence/pytest_log.txt), [sample partner messages](evidence/messages) |
@@ -48,7 +48,7 @@ cd SafeCity-Emergency
 No `.env` file and no API key are needed for the review. Without settings the app uses the local mock Hub and
 rule-based agents, which is exactly what the scenario runs on.
 
-**Fresh-checkout check of this revision:** a clean `git clone` of the tag was set up in a new folder with a new
+**Fresh-checkout check of this revision:** a clean `git clone` from GitHub was set up in a new folder with a new
 virtual environment, `pip install -r requirements.txt`, `pytest` (43 passed), `scripts/run_scenario.py --evidence`
 (all cases as expected), then `uvicorn` with `GET /health` and `GET /review` answering 200. That check ran on Linux.
 The Windows steps above are the ones the team uses with `run.bat`.
