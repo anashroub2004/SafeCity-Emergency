@@ -22,19 +22,19 @@ State after run: last run = scenario_unavailable.json -> rejected (CONFLICT); re
 [10:00:00] No existing reservation loaded
 [10:00:00] Healthcare H4 (healthcare.ambulance-planning) -> Emergency C4: emergency.resource.reserve for plan PLAN-H-0042 v1, ambulance until 2026-12-15T10:30:00+02:00
 [10:00:00] Emergency C4 -> Healthcare: task_ack accepted
-[10:00:00] Emergency C4 -> Healthcare: task_status completed, reservation RSV-01AF22E2
-[10:00:00] Outcome: accepted. Plan PLAN-H-0042 had no reservation and AMB-DEMO-02 was free, so C4 reserved it exclusively as RSV-01AF22E2 until 2026-12-15T10:30:00+02:00.
+[10:00:00] Emergency C4 -> Healthcare: task_status completed, reservation RSV-1170076F
+[10:00:00] Outcome: accepted. Plan PLAN-H-0042 had no reservation and AMB-DEMO-02 was free, so C4 reserved it exclusively as RSV-1170076F until 2026-12-15T10:30:00+02:00.
 [10:00:00] Reservations for plan PLAN-H-0042: 0 before, 1 after
 [10:00:00] Expected result MATCHED: decision=accepted, reason_code=None, reservations_for_plan_after=1
 Agents: H4 participates (1 action(s)); C1 not involved; C2 not involved; C3 not involved; C4 participates (2 action(s)); C5 not involved
 Input fingerprint: 8d59249fb301d5f6
 Second reservation created: False
-State after run: last run = scenario_success.json -> accepted; reservations = RSV-01AF22E2(AMB-DEMO-02,active)
+State after run: last run = scenario_success.json -> accepted; reservations = RSV-1170076F(AMB-DEMO-02,active)
 
 == scenario_malformed.json
 REJECTED INPUT (nothing was run, state unchanged):
   - (file): not valid JSON: Illegal trailing comma before end of object at line 9, column 24
-State after rejection: last run = scenario_success.json -> accepted; reservations = RSV-01AF22E2(AMB-DEMO-02,active)
+State after rejection: last run = scenario_success.json -> accepted; reservations = RSV-1170076F(AMB-DEMO-02,active)
 
 == scenario_success.json
 [10:00:00] Run started from file scenario_success.json: SCN-R11-ambulance-reservation / case success
@@ -43,14 +43,14 @@ State after rejection: last run = scenario_success.json -> accepted; reservation
 [10:00:00] No existing reservation loaded
 [10:00:00] Healthcare H4 (healthcare.ambulance-planning) -> Emergency C4: emergency.resource.reserve for plan PLAN-H-0042 v1, ambulance until 2026-12-15T10:30:00+02:00
 [10:00:00] Emergency C4 -> Healthcare: task_ack accepted
-[10:00:00] Emergency C4 -> Healthcare: task_status completed, reservation RSV-5D6E3A47
-[10:00:00] Outcome: accepted. Plan PLAN-H-0042 had no reservation and AMB-DEMO-02 was free, so C4 reserved it exclusively as RSV-5D6E3A47 until 2026-12-15T10:30:00+02:00.
+[10:00:00] Emergency C4 -> Healthcare: task_status completed, reservation RSV-228B9D3B
+[10:00:00] Outcome: accepted. Plan PLAN-H-0042 had no reservation and AMB-DEMO-02 was free, so C4 reserved it exclusively as RSV-228B9D3B until 2026-12-15T10:30:00+02:00.
 [10:00:00] Reservations for plan PLAN-H-0042: 0 before, 1 after
 [10:00:00] Expected result MATCHED: decision=accepted, reason_code=None, reservations_for_plan_after=1
 Agents: H4 participates (1 action(s)); C1 not involved; C2 not involved; C3 not involved; C4 participates (2 action(s)); C5 not involved
 Input fingerprint: 8d59249fb301d5f6
 Second reservation created: False
-State after run: last run = scenario_success.json -> accepted; reservations = RSV-5D6E3A47(AMB-DEMO-02,active)
+State after run: last run = scenario_success.json -> accepted; reservations = RSV-228B9D3B(AMB-DEMO-02,active)
 
 == scenario_unavailable.json
 [10:00:00] Run started from file scenario_unavailable.json: SCN-R11-ambulance-reservation / case unavailable

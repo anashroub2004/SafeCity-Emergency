@@ -33,7 +33,7 @@ Anas Harroub · Laith Hamamdeh · Ibrahim Sharif · Mamoun Al-Sayaarah · Ahmad 
 | Offline development | Local mock Hub and mock partners (Transportation, Healthcare, Energy, Water, Waste, Education) |
 | Public alerts | C5 sends one message (Arabic + English) to everyone inside the warning radius; the citizen app pops it up with sound and a browser notification, then sends the all-clear when the incident closes (simulated) |
 | Review scenarios | `/review`: run `scenarios/*.json` or the same inputs by hand; shows inputs, agents, outcome and reason; malformed files are refused without changing state |
-| Tests | 43 pytest tests: contract rules, success paths, rejection paths, automatic mode, alerts, review scenarios, citizen and admin API |
+| Tests | 44 pytest tests: contract rules, success paths, rejection paths, automatic mode, alerts, review scenarios, citizen and admin API |
 
 **Not done yet (next phase):** live tests with the real Hub and partner teams (Management has not published `HUB_URL` and keys yet).
 

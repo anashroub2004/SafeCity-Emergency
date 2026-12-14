@@ -49,7 +49,7 @@ No `.env` file and no API key are needed for the review. Without settings the ap
 rule-based agents, which is exactly what the scenario runs on.
 
 **Fresh-checkout check of this revision:** a clean `git clone` from GitHub was set up in a new folder with a new
-virtual environment, `pip install -r requirements.txt`, `pytest` (43 passed), `scripts/run_scenario.py --evidence`
+virtual environment, `pip install -r requirements.txt`, `pytest` (44 passed), `scripts/run_scenario.py --evidence`
 (all cases as expected), then `uvicorn` with `GET /health` and `GET /review` answering 200. That check ran on Linux.
 The Windows steps above are the ones the team uses with `run.bat`.
 
@@ -79,7 +79,9 @@ success case first.
 5. The H4 `task_request` envelope is delivered to `Runtime.receive`, the same entry point the Hub uses (poll or webhook).
 6. C4 decides with its normal code (`app/agents/dispatch.py`, `handle_reserve`), answers with `task_ack` and,
    when accepted, `task_status completed`.
-7. The page shows the loaded inputs, every agent and its actions, the outcome, the reason, what happens next,
+7. When the run ends, the review incident is closed and the real clock returns, so the citizen app keeps working
+   normally next to the review page.
+8. The page shows the loaded inputs, every agent and its actions, the outcome, the reason, what happens next,
    reservations before and after, the V3.0 messages and the run log.
 
 ## 3. Expected and actual results
@@ -160,7 +162,7 @@ Our answers: [task_ack accepted](evidence/messages/success_2_out_C4_task_ack_acc
 
 ## 6. Automated tests
 
-`pytest -q` runs 43 tests ([log](evidence/pytest_log.txt)). The review requirements are covered in
+`pytest -q` runs 44 tests ([log](evidence/pytest_log.txt)). The review requirements are covered in
 [`tests/test_review_scenario.py`](../tests/test_review_scenario.py):
 
 * both files describe the same scenario and request; only the existing reservation differs;
@@ -171,7 +173,9 @@ Our answers: [task_ack accepted](evidence/messages/success_2_out_C4_task_ack_acc
 * the malformed file is refused, the state is preserved, and a valid file runs afterwards;
 * invalid documents list every problem before any state changes;
 * the fixed simulation clock makes expiry deterministic;
-* the HTTP API end to end (422 on a bad file, state unchanged, `same_inputs_as`).
+* the HTTP API end to end (422 on a bad file, state unchanged, `same_inputs_as`);
+* after a review run the app is back to normal use: real clock, the review incident closed, and a new citizen
+  report at the same place becomes its own incident instead of merging into the review fixture.
 
 ## 7. Contribution evidence
 

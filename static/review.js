@@ -18,9 +18,10 @@ function renderState(s) {
   $('state').innerHTML = '<b>Scenario state</b>' +
     `<div class="row2"><span class="muted">Last run</span><span>${last ? `${esc(last.filename || 'manual entry')} &rarr; <b>${esc(last.decision)}</b>${last.reason_code ? ` (${esc(last.reason_code)})` : ''}` : 'none yet'}</span></div>` +
     `<div class="row2"><span class="muted">Reservations</span><span style="text-align:right">${rsv}</span></div>` +
-    `<div class="row2"><span class="muted">Simulation clock</span><span>${s.simulation_clock ? esc(s.simulation_clock) : 'off (real time)'}</span></div>` +
+    `<div class="row2"><span class="muted">Simulation time</span><span>${s.last_simulation_time ? `${esc(s.last_simulation_time)} (fixed during the last run)` : 'set by each run'}</span></div>` +
     (s.local_hub ? '' : '<div class="errbox">HUB_URL is set: scenario playback needs the local mock Hub.</div>') +
-    '<button class="chip warn" id="resetBtn">Reset scenario state</button>';
+    '<button class="chip warn" id="resetBtn">Reset scenario state</button>' +
+    '<div class="small muted" style="margin-top:8px">Finished reviewing? Reset, then the citizen app starts from a clean city.</div>';
   $('resetBtn').onclick = async () => {
     const { data } = await api('/api/review-scenario/reset', { method: 'POST' });
     renderState(data);

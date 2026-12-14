@@ -71,6 +71,7 @@ def test_participating_agents_and_messages_are_reported(run):
         assert req["source_agent_id"] == "healthcare.ambulance-planning" and req["relationship_id"] == "R11"
         assert ack["status"] == "accepted" and done["status"] == "completed"
         assert done["payload"]["reservation_id"] == r["reservation"]["reservation_id"]
+        K.set_sim_time(K.parse_time(r["simulation_time"]))  # timestamps were written on the simulation clock
         for env in r["messages"]:
             assert K.validate_envelope(env) == []
     run(body)
@@ -176,3 +177,16 @@ def test_review_api_end_to_end(tmp_path):
         assert ok["decision"] == "accepted" and ok["same_inputs_as"] == ["scenario_success.json"]
         c.post("/api/reset")
         assert c.get("/api/review-scenario/state").json()["simulation_clock"] is None
+
+
+def test_citizen_report_after_a_review_run_is_handled_normally(run):
+    """A review run must not leave the app in a state that captures real citizen reports."""
+    async def body(rt):
+        r = await run_scenario(rt, SUCCESS, filename="scenario_success.json")
+        assert K.sim_time_active() is None                                  # real clock is back
+        assert rt.incident(r["inputs"]["incident"]["incident_id"])["state"] == "closed"
+        loc = r["inputs"]["incident"]["location"]
+        out = await rt.agents["C1"].submit_report("Car crash on the main road, two people hurt", loc,
+                                                  category_hint="road_accident")
+        assert not out["merged"] and out["incident"]["incident_id"] != r["inputs"]["incident"]["incident_id"]
+    run(body)

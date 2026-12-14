@@ -134,7 +134,9 @@ class IntakeAgent(Agent):
     def find_duplicate(self, category: str, location: dict) -> dict | None:
         family = FAMILIES.get(category, "other")
         since = K.iso(K.now() - timedelta(minutes=DEDUP_WINDOW_MIN))
-        for inc in self.db.all("SELECT * FROM incidents WHERE state != 'closed' AND created_at >= ?", [since]):
+        # Incidents loaded by a review scenario (/review) are test fixtures: real reports never merge into them.
+        for inc in self.db.all("SELECT * FROM incidents WHERE state != 'closed' AND created_at >= ? "
+                               "AND COALESCE(decided_by, '') != 'scenario-input'", [since]):
             if FAMILIES.get(inc["category"], "other") != family or inc["lat"] is None:
                 continue
             if K.haversine_m(location, {"lat": inc["lat"], "lon": inc["lon"]}) <= DEDUP_RADIUS_M:

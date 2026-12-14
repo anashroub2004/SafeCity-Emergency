@@ -13,7 +13,7 @@ input methods run exactly the same code. Every run:
 
 1. validates the whole document first (a bad file changes nothing),
 2. resets the scenario state (cases can run in any order),
-3. starts the fixed simulation clock at ``simulation_time``,
+3. fixes the simulation clock at ``simulation_time`` for the run (the real clock returns when the run ends),
 4. loads the incident and any existing reservations from the document,
 5. delivers the partner's task_request to C4 through ``Runtime.receive`` (the same entry point the Hub uses),
 6. waits for C4's task_ack / task_status and reports the decision, the reason and every agent action.
@@ -363,6 +363,10 @@ async def run_scenario(rt, content: str | bytes | dict, *, source: str = "file",
             "agents": [partner] + agents, "messages": [env] + [m["envelope"] for m in out], "log": log.lines, "finished_at": K.iso(),
         }
         rt.db.set_kv("review_scenario:last", json.dumps(result))
+        # Leave the app ready for normal use: the review incident is only a fixture, so close it (it must not
+        # look like a live emergency or absorb citizen reports) and go back to the real clock.
+        rt.db.update("incidents", "incident_id", inc["incident_id"], {"state": "closed", "updated_at": K.iso()})
+        K.clear_sim_time()
         return result
 
 
@@ -370,4 +374,5 @@ def scenario_state(rt) -> dict:
     raw = rt.db.get_kv("review_scenario:last")
     last = json.loads(raw) if raw else None
     return {"last_result": last, "reservations": _reservations(rt), "simulation_clock": K.sim_time_active(),
+            "last_simulation_time": last["simulation_time"] if last else None,
             "now": K.iso(), "local_hub": rt.settings.local_hub}

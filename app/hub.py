@@ -70,6 +70,8 @@ class LocalHub(BaseHub):
             return existing
         day = K.now().strftime("%Y%m%d")
         n = int(db.get_kv(f"incident_seq:{day}", "0")) + 1
+        while db.one("SELECT 1 AS x FROM incidents WHERE incident_id = ?", [f"INC-{day}-{n:04d}"]):
+            n += 1  # never reuse a number already taken (e.g. by an incident loaded from a review scenario)
         db.set_kv(f"incident_seq:{day}", n)
         incident_id = f"INC-{day}-{n:04d}"
         db.set_kv(f"incident_msg:{body['message_id']}", incident_id)

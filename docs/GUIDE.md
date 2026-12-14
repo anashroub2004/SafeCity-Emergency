@@ -465,7 +465,7 @@ scenarios/           review scenario files (success, unavailable, malformed)
 tests/               pytest suite
 ```
 
-Run the tests with `pytest -q` (43 tests: contract rules, success and rejection paths, automatic mode, alerts, review scenarios,
+Run the tests with `pytest -q` (44 tests: contract rules, success and rejection paths, automatic mode, alerts, review scenarios,
 citizen and admin API, AI fallback). Regenerate schemas and examples with:
 
 ```bash
