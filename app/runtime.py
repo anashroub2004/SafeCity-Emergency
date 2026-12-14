@@ -64,6 +64,17 @@ class Runtime:
             self.db.insert("resources", {**r, "status": "available", "base_lat": r["lat"], "base_lon": r["lon"]}, replace=True)
         self.db.set_kv("road_state_version", 1)
 
+    async def reset_all(self) -> None:
+        """Clear all demo data: stop background work, reload fixtures, fresh mock partners, real clock again."""
+        for t in list(self._tasks):
+            t.cancel()
+        await asyncio.sleep(0)
+        K.clear_sim_time()
+        self.seed(force=True)
+        if self.partners:
+            from .mock_partners import MockPartners
+            self.partners = MockPartners(self)
+
     def spawn(self, coro: Awaitable) -> asyncio.Task:
         task = asyncio.ensure_future(coro)
         self._tasks.add(task)

@@ -1,0 +1,20 @@
+{
+  "schema_version": "3.0",
+  "message_id": "6b2a3619-ad19-4694-8f84-8c068dc50916",
+  "message_type": "task_ack",
+  "source_module": "emergency",
+  "source_agent_id": "emergency.resource-dispatch",
+  "target_module": "healthcare",
+  "correlation_id": "4e06f2cb-01cd-4252-bfe9-10bb87ee3c1c",
+  "timestamp": "2026-12-15T10:00:00+02:00",
+  "simulated": true,
+  "scenario_id": "SCN-R11-ambulance-reservation",
+  "payload": {
+    "task_type": "emergency.resource.reserve",
+    "reason_code": "CONFLICT"
+  },
+  "relationship_id": "R11",
+  "task_id": "b95a1dc1-6d00-4371-b010-32218c4ed381",
+  "incident_id": "INC-20261215-0001",
+  "status": "rejected"
+}

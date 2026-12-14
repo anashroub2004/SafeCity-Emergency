@@ -2,6 +2,10 @@
 REM Start the Emergency module on http://localhost:8003 (Windows)
 setlocal
 cd /d "%~dp0"
+REM UTF-8 everywhere (Arabic warning texts, JSON files, logs)
+chcp 65001 >nul
+set "PYTHONUTF8=1"
+set "PYTHONIOENCODING=utf-8"
 
 REM Find Python: prefer the "py" launcher installed by python.org, then "python"
 REM (the Microsoft Store "python" shortcut fails --version, so it is not mistaken for a real install)

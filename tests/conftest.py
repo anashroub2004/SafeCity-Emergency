@@ -44,3 +44,12 @@ def run():
                 await rt.stop()
         return asyncio.run(main())
     return _run
+
+
+@pytest.fixture(autouse=True)
+def _real_clock():
+    """Review scenarios fix the simulation clock; make sure no test leaks it into the next one."""
+    from app import contracts as K
+    K.clear_sim_time()
+    yield
+    K.clear_sim_time()

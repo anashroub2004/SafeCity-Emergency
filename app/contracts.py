@@ -149,7 +149,27 @@ EXTRA_SENDERS = {"water.incident.verified": {"W1", "W2"}}
 
 
 # ---------------------------------------------------------------- time helpers
+# Simulation clock: review scenarios fix the start time so that expiry checks give the same decision on every run.
+_SIM: dict[str, Any] = {"start": None, "real_start": None}
+
+
+def set_sim_time(start: datetime) -> None:
+    """From now on, now() = start + real time elapsed since this call (seconds, so a run is reproducible)."""
+    _SIM["start"], _SIM["real_start"] = start.replace(microsecond=0), datetime.now().astimezone()
+
+
+def clear_sim_time() -> None:
+    _SIM["start"] = _SIM["real_start"] = None
+
+
+def sim_time_active() -> str | None:
+    return _SIM["start"].isoformat() if _SIM["start"] else None
+
+
 def now() -> datetime:
+    if _SIM["start"] is not None:
+        elapsed = datetime.now().astimezone() - _SIM["real_start"]
+        return (_SIM["start"] + timedelta(seconds=int(elapsed.total_seconds()))).replace(microsecond=0)
     return datetime.now().astimezone().replace(microsecond=0)
 
 

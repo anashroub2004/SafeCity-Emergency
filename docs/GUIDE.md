@@ -83,6 +83,7 @@ and starts the server on **port 8003**. Then open:
 | Citizen app | http://localhost:8003/ | the person reporting an emergency, and everyone who should receive alerts |
 | Admin panel | http://localhost:8003/admin | read-only monitoring of the whole system |
 | Developer console | http://localhost:8003/developer | Hub message log with JSON, agent network, test scenarios |
+| Review scenarios | http://localhost:8003/review | Management review: JSON playback and manual entry of the R11 reservation cases |
 | Health check | http://localhost:8003/health | the Hub and Management |
 
 ### Manual start
@@ -194,6 +195,17 @@ For developers, Management and partner teams during joint tests.
 | `DUP-medical-report` | a second report of the same accident is merged, not duplicated |
 
 Scenario buttons only work in offline mode. When `HUB_URL` is set, the real partners answer instead.
+
+### 3.4 Review scenarios (`/review`)
+
+The page Management uses to check the module. It runs the **R11 ambulance reservation** (Healthcare H4 asks C4 to
+reserve an ambulance) from `scenarios/scenario_success.json`, `scenarios/scenario_unavailable.json`, any uploaded
+file of the same format, or the same inputs typed into a form. Each run resets the scenario state, fixes the
+simulation clock, and shows the loaded inputs, the agents and their actions, the outcome with its reason, the
+reservations before and after, the V3.0 messages and a run log. A malformed file is refused with the exact problem
+and leaves everything unchanged. Details, expected results and screenshots: [REVIEW.md](REVIEW.md).
+
+From the command line, the same runner prints a log: `python scripts/run_scenario.py --evidence`.
 
 ## 4. Five-minute demo script
 
@@ -448,11 +460,12 @@ app/
 static/              citizen app, admin panel, developer console (HTML, CSS, JS, Leaflet map)
 schemas/             JSON Schemas generated from contracts.py
 examples/            real envelopes captured from the scenarios
-docs/                this guide and its screenshots
+docs/                this guide, REVIEW.md (Task 1 review evidence) and screenshots
+scenarios/           review scenario files (success, unavailable, malformed)
 tests/               pytest suite
 ```
 
-Run the tests with `pytest -q` (32 tests: contract rules, success and rejection paths, automatic mode, alerts,
+Run the tests with `pytest -q` (43 tests: contract rules, success and rejection paths, automatic mode, alerts, review scenarios,
 citizen and admin API, AI fallback). Regenerate schemas and examples with:
 
 ```bash

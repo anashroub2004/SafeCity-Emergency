@@ -1,0 +1,46 @@
+{
+  "schema": "emergency.review-scenario/1",
+  "scenario_id": "SCN-R11-ambulance-reservation",
+  "case": "unavailable",
+  "title": "Ambulance reservation refused: plan already holds a reservation",
+  "description": "Same incident and the same request as scenario_success.json. This file also loads the reservation that plan PLAN-H-0042 v1 already holds (RSV-EXIST-0001 on AMB-DEMO-01), so it can run straight after a reset. C4 refuses with CONFLICT and does not create a second reservation.",
+  "simulation_time": "2026-12-15T10:00:00+02:00",
+  "incident": {
+    "incident_id": "INC-20261215-0001",
+    "category": "road_accident",
+    "severity": "major",
+    "priority": "P2",
+    "patient_count": 2,
+    "location": {
+      "lat": 31.5326,
+      "lon": 35.0998
+    },
+    "summary": "Two-car collision on the main road, two injured people (simulated)."
+  },
+  "existing_reservations": [
+    {
+      "reservation_id": "RSV-EXIST-0001",
+      "resource_id": "AMB-DEMO-01",
+      "plan_id": "PLAN-H-0042",
+      "plan_version": 1,
+      "expires_at": "2026-12-15T10:20:00+02:00"
+    }
+  ],
+  "partner_message": {
+    "source_agent_id": "healthcare.ambulance-planning",
+    "message_type": "task_request",
+    "relationship_id": "R11",
+    "payload": {
+      "task_type": "emergency.resource.reserve",
+      "plan_id": "PLAN-H-0042",
+      "plan_version": 1,
+      "resource_type": "ambulance",
+      "requested_until": "2026-12-15T10:30:00+02:00"
+    }
+  },
+  "expected": {
+    "decision": "rejected",
+    "reason_code": "CONFLICT",
+    "reservations_for_plan_after": 1
+  }
+}

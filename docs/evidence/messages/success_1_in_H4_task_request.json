@@ -1,0 +1,27 @@
+{
+  "schema_version": "3.0",
+  "message_id": "7ab87ce4-4272-47d1-8be9-1083219e4197",
+  "message_type": "task_request",
+  "source_module": "healthcare",
+  "source_agent_id": "healthcare.ambulance-planning",
+  "target_module": "emergency",
+  "correlation_id": "56636b13-1207-42c4-ae4a-18d3e4832ab8",
+  "timestamp": "2026-12-15T10:00:00+02:00",
+  "simulated": true,
+  "scenario_id": "SCN-R11-ambulance-reservation",
+  "payload": {
+    "task_type": "emergency.resource.reserve",
+    "plan_id": "PLAN-H-0042",
+    "plan_version": 1,
+    "resource_type": "ambulance",
+    "requested_until": "2026-12-15T10:30:00+02:00"
+  },
+  "relationship_id": "R11",
+  "task_id": "0dca895a-5aaa-44f9-b44e-12c158da9bbf",
+  "incident_id": "INC-20261215-0001",
+  "priority": "P2",
+  "location": {
+    "lat": 31.5326,
+    "lon": 35.0998
+  }
+}

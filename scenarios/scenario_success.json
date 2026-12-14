@@ -1,0 +1,38 @@
+{
+  "schema": "emergency.review-scenario/1",
+  "scenario_id": "SCN-R11-ambulance-reservation",
+  "case": "success",
+  "title": "Ambulance reservation succeeds",
+  "description": "Healthcare H4 asks Emergency C4 to reserve an ambulance for plan PLAN-H-0042 v1. The plan holds no reservation and ambulances are free, so C4 accepts and reserves exactly one ambulance.",
+  "simulation_time": "2026-12-15T10:00:00+02:00",
+  "incident": {
+    "incident_id": "INC-20261215-0001",
+    "category": "road_accident",
+    "severity": "major",
+    "priority": "P2",
+    "patient_count": 2,
+    "location": {
+      "lat": 31.5326,
+      "lon": 35.0998
+    },
+    "summary": "Two-car collision on the main road, two injured people (simulated)."
+  },
+  "existing_reservations": [],
+  "partner_message": {
+    "source_agent_id": "healthcare.ambulance-planning",
+    "message_type": "task_request",
+    "relationship_id": "R11",
+    "payload": {
+      "task_type": "emergency.resource.reserve",
+      "plan_id": "PLAN-H-0042",
+      "plan_version": 1,
+      "resource_type": "ambulance",
+      "requested_until": "2026-12-15T10:30:00+02:00"
+    }
+  },
+  "expected": {
+    "decision": "accepted",
+    "reason_code": null,
+    "reservations_for_plan_after": 1
+  }
+}

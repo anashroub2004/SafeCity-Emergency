@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review scenarios | SafeCity Emergency</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/citizen.css">
+  <link rel="stylesheet" href="/static/review.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="/"><span class="dot">+</span> SafeCity Emergency <span class="muted small" style="font-weight:500">&middot; Review scenarios</span></a>
+  <nav class="small toplinks"><a href="/">Citizen app</a> <a href="/admin">Admin panel</a> <a href="/developer">Developer console</a></nav>
+</header>
+
+<main class="wrap review">
+  <section class="card intro">
+    <div class="intro-text">
+      <h1>R11 ambulance reservation</h1>
+      <p class="muted">Healthcare <b>H4</b> (<code>healthcare.ambulance-planning</code>) asks Emergency <b>C4</b>
+        (<code>emergency.resource-dispatch</code>) to reserve an ambulance for a transport plan with
+        <code>emergency.resource.reserve</code>. Run the same scenario from a JSON file or by entering the same inputs by hand:
+        both go through the same workflow and give the same decision.</p>
+      <div class="chips">
+        <span class="pill">Every run resets the scenario state first, so cases run in any order</span>
+        <span class="pill">Fixed simulation clock from the input</span>
+        <span class="pill">Local mock Hub, simulated data only</span>
+      </div>
+    </div>
+    <div class="state" id="state"><b>Scenario state</b><div class="small muted">Loading...</div></div>
+  </section>
+
+  <div class="cols">
+    <div class="col-in">
+      <section class="card">
+        <h2><span class="num">1</span> Run a JSON file</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="fileInput" accept=".json,application/json">
+          <span id="fileLabel"><b>Choose a scenario file</b> or drop it here</span>
+        </label>
+        <button class="btn" id="runFile" disabled>Run file</button>
+        <p class="small muted" style="margin:14px 0 6px">Or run a file shipped in <code>scenarios/</code>:</p>
+        <div class="quick" id="quick"></div>
+        <div class="errbox hidden" id="fileErr" role="alert"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">2</span> Or enter the same inputs manually</h2>
+        <p class="small muted">Fill the form from a shipped file, change anything you like, and run. The page sends the same scenario document as a file would.</p>
+        <div class="quick">
+          <button class="chip" data-fill="scenario_success.json">Fill with success inputs</button>
+          <button class="chip" data-fill="scenario_unavailable.json">Fill with unavailable inputs</button>
+        </div>
+        <form id="manual" autocomplete="off">
+          <fieldset><legend>Simulation</legend>
+            <label class="full">Simulation time <input name="simulation_time" required placeholder="2026-12-15T10:00:00+02:00"></label>
+          </fieldset>
+          <fieldset><legend>Incident (already verified)</legend>
+            <label>Incident ID <input name="incident_id" required></label>
+            <label>Category <select name="category"><option>road_accident</option><option>medical</option><option>building_fire</option><option>fire</option><option>hazmat</option><option>flood</option><option>other</option></select></label>
+            <label>Severity <select name="severity"><option>minor</option><option>moderate</option><option selected>major</option><option>critical</option></select></label>
+            <label>Priority <select name="priority"><option>P1</option><option selected>P2</option><option>P3</option><option>P4</option></select></label>
+            <label>Patients <input name="patient_count" type="number" min="0" max="500" step="1" required></label>
+            <label>Latitude <input name="lat" type="number" step="any" required></label>
+            <label>Longitude <input name="lon" type="number" step="any" required></label>
+          </fieldset>
+          <fieldset><legend>Healthcare H4 request: emergency.resource.reserve</legend>
+            <label>plan_id <input name="plan_id" required></label>
+            <label>plan_version <input name="plan_version" type="number" min="1" step="1" required></label>
+            <label>resource_type <select name="resource_type"><option>ambulance</option><option>response_crew</option></select></label>
+            <label>requested_until <input name="requested_until" required></label>
+          </fieldset>
+          <fieldset><legend><label class="inline"><input type="checkbox" name="has_existing"> The plan already holds a reservation</label></legend>
+            <div class="existing" id="existing">
+              <label>reservation_id <input name="ex_reservation_id"></label>
+              <label>resource_id <select name="ex_resource_id"><option>AMB-DEMO-01</option><option>AMB-DEMO-02</option><option>CREW-FIRE-01</option><option>CREW-FIRE-02</option><option>CREW-RESCUE-01</option></select></label>
+              <label>plan_id <input name="ex_plan_id"></label>
+              <label>plan_version <input name="ex_plan_version" type="number" min="1" step="1"></label>
+              <label class="full">expires_at <input name="ex_expires_at"></label>
+            </div>
+          </fieldset>
+          <fieldset><legend>Expected result (optional, for the check)</legend>
+            <label>decision <select name="exp_decision"><option value="">(no check)</option><option>accepted</option><option>rejected</option></select></label>
+            <label>reason_code <select name="exp_reason"><option value="">none</option><option>CONFLICT</option><option>INSUFFICIENT_CAPACITY</option><option>INVALID_INPUT</option></select></label>
+            <label>reservations for the plan after <input name="exp_after" type="number" min="0" step="1"></label>
+          </fieldset>
+          <button class="btn" type="submit">Run manual entry</button>
+          <details class="json"><summary>Equivalent JSON document</summary>
+            <pre id="manualJson"></pre>
+            <button type="button" class="chip" id="download">Download as .json</button>
+          </details>
+        </form>
+        <div class="errbox hidden" id="manErr" role="alert"></div>
+      </section>
+    </div>
+
+    <div class="col-out" id="out">
+      <section class="card empty" id="empty">
+        <h2>Result</h2>
+        <p class="muted">Run a file or a manual entry. The loaded inputs, the agents that took part, the final outcome and the reason will appear here.</p>
+      </section>
+      <div id="result" class="hidden">
+        <section class="card outcome" id="outcome"></section>
+        <section class="card"><h2>Loaded inputs</h2><div id="inputs"></div></section>
+        <section class="card"><h2>Agents in this run</h2><div id="agents"></div></section>
+        <section class="card"><h2>Reservations before and after</h2><div id="rsv"></div></section>
+        <section class="card"><h2>Messages</h2><p class="small muted">Integration Pack V3.0 envelopes. Click one to see the JSON.</p><div id="msgs"></div></section>
+        <section class="card"><h2>Run log</h2><pre class="log" id="log"></pre></section>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/static/review.js"></script>
+</body>
+</html>

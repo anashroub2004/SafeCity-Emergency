@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import datetime
+from . import contracts as K
 from typing import TYPE_CHECKING
 
 import httpx
@@ -68,7 +68,7 @@ class LocalHub(BaseHub):
         existing = db.get_kv(f"incident_msg:{body['message_id']}")
         if existing:
             return existing
-        day = datetime.now().strftime("%Y%m%d")
+        day = K.now().strftime("%Y%m%d")
         n = int(db.get_kv(f"incident_seq:{day}", "0")) + 1
         db.set_kv(f"incident_seq:{day}", n)
         incident_id = f"INC-{day}-{n:04d}"

@@ -2,6 +2,11 @@
 
 `module_id: emergency` · Integration Pack **V3.0** · Task 1 (System Foundation)
 
+> **Task 1 review (Management follow-up): [docs/REVIEW.md](docs/REVIEW.md)**: release tag, tested startup, the two
+> runnable cases `scenarios/scenario_success.json` and `scenarios/scenario_unavailable.json` (R11 ambulance
+> reservation, Healthcare H4 → Emergency C4), expected vs actual results with screenshots and a run log, which agents
+> participate, sample partner messages and contribution links. Review page: **http://localhost:8003/review**.
+>
 > **Full user and integration guide: [docs/GUIDE.md](docs/GUIDE.md)**: how to run and use the app, a demo script,
 > the five agents, Hub connection, every contract with its fields, the joint-test checklist and troubleshooting.
 > Arabic team guide: [README_AR.md](README_AR.md).
@@ -27,7 +32,8 @@ Anas Harroub · Laith Hamamdeh · Ibrahim Sharif · Mamoun Al-Sayaarah · Ahmad 
 | Partner contracts | All 20 Emergency directions of R05, R11, R16, R20, R23, R26 plus `emergency.crew.position` |
 | Offline development | Local mock Hub and mock partners (Transportation, Healthcare, Energy, Water, Waste, Education) |
 | Public alerts | C5 sends one message (Arabic + English) to everyone inside the warning radius; the citizen app pops it up with sound and a browser notification, then sends the all-clear when the incident closes (simulated) |
-| Tests | 32 pytest tests: contract rules, success paths, rejection paths, automatic mode, citizen and admin API |
+| Review scenarios | `/review`: run `scenarios/*.json` or the same inputs by hand; shows inputs, agents, outcome and reason; malformed files are refused without changing state |
+| Tests | 43 pytest tests: contract rules, success paths, rejection paths, automatic mode, alerts, review scenarios, citizen and admin API |
 
 **Not done yet (next phase):** live tests with the real Hub and partner teams (Management has not published `HUB_URL` and keys yet).
 
@@ -47,6 +53,7 @@ Then open **http://localhost:8003**.
 | `/` SafeCity Emergency | Citizens: report an emergency in 3 taps (type, details, location) and follow it live: progress, ETA, map, safety tips, and a simple "behind the scenes" view of the five agents and the city services involved |
 | `/admin` | Admin panel (read-only monitoring): live map, emergencies, what each AI agent is doing, automatic decisions, city services, teams |
 | `/developer` | Developers and Management: Hub message log with JSON, agent network, scenarios and negative tests |
+| `/review` | Management review: R11 reservation cases from JSON files or manual entry |
 
 Without any settings the app runs offline with the local mock Hub, mock partners and rule-based agents.
 

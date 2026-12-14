@@ -4,6 +4,7 @@ Run:  uvicorn app.main:app --reload --port 8003
 """
 from __future__ import annotations
 
+import json
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -19,6 +20,7 @@ from .runtime import Runtime
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 STATIC = Path(__file__).resolve().parent.parent / "static"
+SCENARIO_DIR = Path(__file__).resolve().parent.parent / "scenarios"
 
 rt: Runtime | None = None
 
@@ -181,12 +183,7 @@ async def trace(incident_id: str):
 @app.post("/api/reset")
 async def reset():
     r = runtime()
-    for t in list(r._tasks):
-        t.cancel()
-    r.seed(force=True)
-    if r.partners:
-        from .mock_partners import MockPartners
-        r.partners = MockPartners(r)
+    await r.reset_all()
     for agent in r.agents.values():
         await agent.act("idle", "reset", "Demo data reset")
     return {"reset": True}
@@ -273,6 +270,73 @@ async def run_scenario(name: str):
 
 
 # ------------------------------------------------------------------ frontend
+# ------------------------------------------------------------------ review scenarios (Task 1 review: R11 reservation)
+@app.get("/api/review-scenario/files")
+async def review_files():
+    """The scenario files shipped in scenarios/ (so a reviewer can run them with one click)."""
+    return {"files": sorted(p.name for p in SCENARIO_DIR.glob("*.json"))}
+
+
+@app.get("/api/review-scenario/files/{name}")
+async def review_file(name: str):
+    path = (SCENARIO_DIR / name).resolve()
+    if path.parent != SCENARIO_DIR.resolve() or path.suffix != ".json" or not path.is_file():
+        return error(404, "NOT_FOUND", "no such scenario file")
+    return FileResponse(path, media_type="text/plain; charset=utf-8")
+
+
+class ScenarioRun(BaseModel):
+    source: str = Field("file", pattern="^(file|manual)$")
+    filename: str | None = Field(None, max_length=200)
+    content: str | None = Field(None, max_length=200_000)   # raw file text (file upload)
+    scenario: dict | None = None                            # same document built by the manual form
+
+
+@app.post("/api/review-scenario/run")
+async def review_run(body: ScenarioRun):
+    """Run one case. Invalid input returns 422 with every problem and leaves the scenario state untouched."""
+    from .scenario import ScenarioInputError, run_scenario
+    content = body.content if body.source == "file" else body.scenario
+    if content is None:
+        return JSONResponse(status_code=422, content={"error": {"code": "INVALID_INPUT", "message": "nothing to run",
+                                                                "problems": [{"path": "(request)", "problem": "no file content or manual entry"}]}})
+    try:
+        result = await run_scenario(runtime(), content, source=body.source, filename=body.filename)
+    except ScenarioInputError as exc:
+        return JSONResponse(status_code=422, content={"error": {
+            "code": "INVALID_INPUT", "message": f"{body.filename or 'The input'} was not run: {len(exc.problems)} problem(s). "
+                                                "The scenario state was not changed.", "problems": exc.problems}})
+    result["same_inputs_as"] = _same_inputs(result["input_fingerprint"])
+    runtime().db.set_kv("review_scenario:last", json.dumps(result))
+    return result
+
+
+def _same_inputs(fp: str) -> list[str]:
+    """Shipped scenario files whose decision inputs are identical (proves manual entry == JSON playback)."""
+    from .scenario import ScenarioInputError, fingerprint, parse_scenario
+    same = []
+    for path in sorted(SCENARIO_DIR.glob("*.json")):
+        try:
+            if fingerprint(parse_scenario(path.read_text(encoding="utf-8"))) == fp:
+                same.append(path.name)
+        except ScenarioInputError:
+            continue
+    return same
+
+
+@app.get("/api/review-scenario/state")
+async def review_state():
+    from .scenario import scenario_state
+    return scenario_state(runtime())
+
+
+@app.post("/api/review-scenario/reset")
+async def review_reset():
+    from .scenario import scenario_state
+    await runtime().reset_all()
+    return scenario_state(runtime())
+
+
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
@@ -289,6 +353,11 @@ async def admin_page():
 @app.get("/operator")
 async def operator_page():
     return RedirectResponse("/admin")
+
+
+@app.get("/review")
+async def review_page():
+    return FileResponse(STATIC / "review.html")         # Task 1 review: JSON playback and manual entry
 
 
 @app.get("/developer")

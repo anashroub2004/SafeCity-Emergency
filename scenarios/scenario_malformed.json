@@ -1,0 +1,10 @@
+{
+  "schema": "emergency.review-scenario/1",
+  "scenario_id": "SCN-R11-ambulance-reservation",
+  "case": "malformed (recovery test)",
+  "simulation_time": "2026-12-15T10:00:00+02:00",
+  "partner_message": {
+    "payload": {
+      "plan_id": "PLAN-H-0042",
+      "plan_version": 1,
+    }
