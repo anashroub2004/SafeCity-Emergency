@@ -179,13 +179,16 @@ Our answers: [task_ack accepted](evidence/messages/success_2_out_C4_task_ack_acc
 
 ## 7. Contribution evidence
 
-One direct link per member (a commit or pull request on this repository that the member authored).
+All commits in this repository were made by the team lead, Iyad Maree
+([first commit](https://github.com/anashroub2004/SafeCity-Emergency/commit/6176e22ebbe870bb9ee77ebce4fbfc9c17a19408)).
+The other members delivered their parts to the team lead directly (email and WhatsApp), so this revision has no
+per-member commit links. The team can give Management a breakdown of each member's work on request.
 
-| Member | Area | Evidence link |
-|---|---|---|
-| Iyad Maree (team lead) | architecture, Hub integration, review scenario | [commit 6176e22](https://github.com/anashroub2004/SafeCity-Emergency/commit/6176e22ebbe870bb9ee77ebce4fbfc9c17a19408) |
-| Anas Harroub | | pending |
-| Laith Hamamdeh | | pending |
-| Ibrahim Sharif | | pending |
-| Mamoun Al-Sayaarah | | pending |
-| Ahmad Al-Amayreh | | pending |
+| Member | Role |
+|---|---|
+| Iyad Maree | Team lead |
+| Anas Harroub | Team member |
+| Laith Hamamdeh | Team member |
+| Ibrahim Sharif | Team member |
+| Mamoun Al-Sayaarah | Team member |
+| Ahmad Al-Amayreh | Team member |

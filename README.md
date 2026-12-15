@@ -5,7 +5,7 @@
 > **Task 1 review (Management follow-up): [docs/REVIEW.md](docs/REVIEW.md)**: release tag, tested startup, the two
 > runnable cases `scenarios/scenario_success.json` and `scenarios/scenario_unavailable.json` (R11 ambulance
 > reservation, Healthcare H4 → Emergency C4), expected vs actual results with screenshots and a run log, which agents
-> participate, sample partner messages and contribution links. Review page: **http://localhost:8003/review**.
+> participate, sample partner messages and contribution notes. Review page: **http://localhost:8003/review**.
 >
 > **Full user and integration guide: [docs/GUIDE.md](docs/GUIDE.md)**: how to run and use the app, a demo script,
 > the five agents, Hub connection, every contract with its fields, the joint-test checklist and troubleshooting.
